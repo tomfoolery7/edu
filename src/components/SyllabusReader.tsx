@@ -112,7 +112,7 @@ export const SyllabusReader: React.FC<SyllabusReaderProps> = ({
         {/* Module Header */}
         <header className="pb-6 border-b border-neutral-800/80">
           <h1 className="text-2xl sm:text-[28px] font-semibold text-neutral-100 tracking-tight leading-tight">
-            {module.title}
+            <MathText text={module.title} />
           </h1>
           <p className="mt-3 text-sm sm:text-[15px] text-neutral-300 leading-relaxed max-w-[75ch]">
             <MathText text={module.summary} />
@@ -145,13 +145,13 @@ export const SyllabusReader: React.FC<SyllabusReaderProps> = ({
             <h2 className="text-sm font-mono uppercase tracking-wider text-neutral-400 mb-3.5">
               Key Formulas
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div className="grid grid-cols-1 gap-2.5">
               {module.formulas.map((formula, idx) => (
                 <div
                   key={idx}
                   className="bg-[#121212] border border-neutral-800 rounded-lg px-4 py-3 text-[13.5px] text-neutral-100 overflow-x-auto"
                 >
-                  <MathText text={formula} />
+                  <MathText text={formula} formulaMode />
                 </div>
               ))}
             </div>
@@ -205,7 +205,7 @@ export const SyllabusReader: React.FC<SyllabusReaderProps> = ({
                     <span>Previous · {prevModule.year}</span>
                   </div>
                   <div className="mt-1 text-sm font-medium text-neutral-200 group-hover:text-white truncate">
-                    {prevModule.title}
+                    <MathText text={prevModule.title} />
                   </div>
                 </div>
               </button>
@@ -225,7 +225,7 @@ export const SyllabusReader: React.FC<SyllabusReaderProps> = ({
                     <ArrowRight className="w-3 h-3" />
                   </div>
                   <div className="mt-1 text-sm font-medium text-neutral-200 group-hover:text-white truncate">
-                    {nextModule.title}
+                    <MathText text={nextModule.title} />
                   </div>
                 </div>
               </button>

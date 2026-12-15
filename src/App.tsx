@@ -22,7 +22,7 @@ import { ENTERPRISE_COMPUTING_LEARN } from './data/learn/enterpriseComputing';
 import { LEGAL_STUDIES_LEARN } from './data/learn/legalStudies';
 import { MATH_ADVANCED_LEARN } from './data/learn/mathAdvanced';
 import { PHYSICS_LEARN } from './data/learn/physics';
-import { SubjectLearn } from './data/learnTypes';
+import { LearnPoint, SubjectLearn } from './data/learnTypes';
 import { BUSINESS_STUDIES_NOTES } from './data/notes/businessStudies';
 import { ENGLISH_STANDARD_NOTES } from './data/notes/englishStandard';
 import { ENTERPRISE_COMPUTING_NOTES } from './data/notes/enterpriseComputing';
@@ -458,14 +458,21 @@ export default function App() {
       }
     } else if (viewMode === 'notes' || viewMode === 'learn') {
       const exportSubject = viewMode === 'learn' ? activeSubjectLearn : activeSubjectNotes;
+      const isLearn = viewMode === 'learn';
       filename = `edu-${exportSubject.subjectId}-${viewMode}.md`;
-      lines.push(`# ${exportSubject.subjectName} — Complete Stage 6 Notes`, '');
+      lines.push(
+        `# ${exportSubject.subjectName} — ${isLearn ? 'From-Scratch Learn Guide' : 'Complete Stage 6 Notes'}`,
+        ''
+      );
       lines.push(exportSubject.overview, '');
       for (const mod of exportSubject.modules) {
         lines.push(`## ${mod.title} (${mod.code} · ${mod.year} · ${mod.hours})`);
         lines.push(mod.overview, '');
+        if ('startHere' in mod && mod.startHere) {
+          lines.push(`> **Start from scratch:** ${mod.startHere}`, '');
+        }
         if (mod.examFocus.length > 0) {
-          lines.push('### Exam Focus');
+          lines.push(isLearn ? '### Core Ideas' : '### Exam Focus');
           for (const ef of mod.examFocus) {
             lines.push(`- ${ef}`);
           }
@@ -475,8 +482,12 @@ export default function App() {
           lines.push(`### ${sec.title} (${sec.syllabusTag})`);
           lines.push(sec.summary, '');
           for (const pt of sec.points) {
+            const learnPt = isLearn ? (pt as LearnPoint) : null;
             lines.push(`#### ${pt.heading}`);
             lines.push(pt.explanation);
+            if (learnPt?.analogy) {
+              lines.push(`- **Think of it like:** ${learnPt.analogy}`);
+            }
             if (pt.bullets) {
               for (const b of pt.bullets) {
                 lines.push(`- ${b}`);
@@ -484,6 +495,19 @@ export default function App() {
             }
             if (pt.example) {
               lines.push(`- **Example:** ${pt.example}`);
+            }
+            if (learnPt?.workedExample) {
+              lines.push(`- **Worked Example:** ${learnPt.workedExample.problem}`);
+              learnPt.workedExample.steps.forEach((step, idx) => {
+                lines.push(`  ${idx + 1}. ${step}`);
+              });
+              if (learnPt.workedExample.answer) {
+                lines.push(`  - **Result:** ${learnPt.workedExample.answer}`);
+              }
+            }
+            if (learnPt?.commonMistake) {
+              lines.push(`- **Common trap:** ${learnPt.commonMistake.misconception}`);
+              lines.push(`- **Instead:** ${learnPt.commonMistake.correction}`);
             }
             lines.push('');
           }

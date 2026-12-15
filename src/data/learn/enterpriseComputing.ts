@@ -8,129 +8,84 @@ export const ENTERPRISE_COMPUTING_LEARN_MODULES: ModuleLearn[] = [
     year: 'Year 11',
     hours: '40 hrs',
     overview:
-      'Explores how interactive media systems communicate, shape human behaviour and digital identities, how audio/visual assets are digitised and compressed, and how design thinking creates accessible UX/UI front-end experiences.',
+      'Introduces how interactive apps, websites, games, and VR/AR communicate with people—covering how UI shapes UX, how digital platforms nudge behaviour and build online identities, how media files are digitised and compressed, and how to design a web-based interactive project.',
+    startHere:
+      'Have you ever opened an app and immediately felt lost—or opened another and finished what you wanted in 10 seconds? That feeling is User Experience (UX). This module explains what happens behind the screen: how buttons, file formats, compression, and psychology combine to build interactive systems.',
     examFocus: [
-      'Distinguish lossy (JPEG, MP3, MP4 — permanently discards data for smaller files) vs lossless compression (PNG, FLAC, ZIP — reconstructs original bit-for-bit).',
-      'Explain how UI (surface layout, typography, controls) directly determines UX (overall emotional & functional satisfaction), including accessibility (WCAG contrast, alt text, screen readers).',
-      'Identify dark patterns & digital marketing nudges: default cookies, autofill, pop-ups, and guided choice.',
-      'Explain Indigenous Cultural and Intellectual Property (ICIP) and Creative Commons licensing when sourcing media assets.',
+      'Explain the difference between UI (the buttons, screens, and layout you touch/see) and UX (how smooth, clear, or frustrating the whole experience feels).',
+      'Spot persuasive design/nudging (default cookies, autofill, pop-ups) and privacy/IP issues including Indigenous Cultural and Intellectual Property (ICIP).',
+      'Choose the right file format and compression type: lossless (exact recovery, e.g. PNG/WAV) vs lossy (smaller files by discarding subtle detail, e.g. JPEG/MP3).',
+      'Distinguish identifier (a username or ID number) from digital identity (your full reputation and profile built across platforms).',
     ],
     sections: [
       {
         id: 'ec-im-ubiquity',
-        title: 'Ubiquity of interactive media & digital identities',
-        syllabusTag: '11.1.1 · Communication, enterprise impact, marketing & identity',
+        title: 'Interactive media, nudging & digital identity',
+        syllabusTag: 'EC-11 · Ubiquity of interactive media',
         summary:
-          'Interactive media combines text, graphics, audio, video, and user input across web and mobile platforms to inform, entertain, market, and connect users globally.',
+          'Interactive media responds to what the user does—powering education, entertainment, shopping, and social communities, while also raising big privacy and ethics questions.',
         points: [
           {
-            heading: 'Evolution, enterprise contributions & creative processes',
+            heading: 'Where interactive media helps enterprises',
             explanation:
-              'Interactive media transformed passive consumption (print/broadcast) into two-way participation via blogs, online video, podcasts/digital radio, and specialist enterprise apps.',
+              'Unlike a printed poster that just sits there, interactive media adapts to the user in real time.',
             bullets: [
-              'Training & learning: simulations, gamification (badges/leaderboards), MOOCs, and Augmented Reality (AR) overlays lower training risk and cost.',
-              'Entertainment & commerce: streaming platforms, Virtual Reality (VR), MMOGs, live delivery tracking, and targeted advertising.',
-              'Creativity, connection & disability access: sandbox gaming, social media communities, crowdsourcing through social media apps, Digital Creative Commons licensing, and assistive UI (voice control, captions, tactile haptics) empower people with disability.',
-              'Social, ethical & legal issues: Privacy Act 1988 compliance, copyright/attribution, and Indigenous Cultural and Intellectual Property (ICIP) requiring community consent and cultural respect.',
+              'Training & learning: simulations, gamification (points/badges), AR (overlaying digital labels onto the real world), and MOOCs (Massive Open Online Courses).',
+              'Entertainment & connection: streaming platforms, VR, sandbox games, MMOGs (Massive Multiplayer Online Games), and social crowdsourcing.',
+              'Everyday services & accessibility: parcel tracking apps, and assistive interfaces (screen readers, voice control, switch navigation) helping people with disability participate independently.',
             ],
           },
           {
-            heading: 'Digital marketing techniques & digital identities',
+            heading: 'Digital nudging, digital identity & intellectual property',
             explanation:
-              'Platforms actively steer user behaviour while constructing detailed digital profiles.',
+              'Designers can gently steer what you click—and platforms track your clicks to build a picture of who you are.',
             bullets: [
-              'Digital nudging (guided choice): highlighting "recommended" paid tiers, urgency timers, pre-ticked opt-in defaults (cookies), autofill convenience, and promotional pop-ups.',
-              'Identifier vs Identity: an identifier is a label/token (username, email, IP address, passport number), whereas digital identity is the broader sum of online activity, preferences, and inferred profile.',
-              'Profiling & auto-profiling: algorithms track clicks, dwell time, and purchases to build behavioural profiles—making explicit privacy settings essential.',
+              'Guided choice (nudging): pre-ticked boxes, bright "Accept All Cookies" buttons, autofill forms, and timed shopping pop-ups.',
+              'Identifier vs Identity: an identifier is just a tag like `@alex_99` or a student ID; your digital identity is the whole portrait formed by posts, likes, e-profiles, and auto-profiling.',
+              'IP & ICIP: copyright protects creators’ work (or Creative Commons allows legal sharing), while Indigenous Cultural and Intellectual Property (ICIP) protects First Nations stories, art, and cultural knowledge from misuse.',
             ],
           },
         ],
         keyTerms: [
-          {
-            term: 'ICIP',
-            definition: 'Indigenous Cultural and Intellectual Property—First Nations communities’ rights to protect and control traditional stories, art, symbols, and knowledge.',
-          },
-          {
-            term: 'Auto-profiling',
-            definition: 'Automated algorithmic collection and analysis of user interactions to infer preferences, demographics, or behaviour without explicit user input.',
-          },
+          { term: 'User Interface (UI)', definition: 'The visual and interactive surface of a system—menus, buttons, colours, typography, and controls.' },
+          { term: 'User Experience (UX)', definition: 'A person’s overall feeling, ease, and satisfaction when interacting with a product or service.' },
+          { term: 'ICIP', definition: 'Indigenous Cultural and Intellectual Property—rights of First Nations peoples to control and protect their heritage and cultural expressions.' },
         ],
       },
       {
-        id: 'ec-im-capture',
-        title: 'Capture, store and integrate data',
-        syllabusTag: '11.1.2 · File formats, compression, digitisation & UI/UX',
+        id: 'ec-im-capture-build',
+        title: 'Digitising media, compression & design thinking',
+        syllabusTag: 'EC-11 · Capturing data & creating interactive systems',
         summary:
-          'Digitising physical media requires sampling and quantising analogue signals into binary formats balanced for visual fidelity, file size, and browser compatibility.',
+          'Computers store everything as 1s and 0s. Capturing sound, photos, and video means sampling the real world and shrinking file sizes smartly.',
         points: [
           {
-            heading: 'File formats, digitisation & compression',
+            heading: 'Lossy vs Lossless compression & picking file formats',
             explanation:
-              'Selecting the right format prevents bloated load times or irreversible quality degradation.',
+              'Uncompressed video and audio files are enormous. Compression shrinks them in two very different ways:',
+            analogy:
+              'Lossless compression is like vacuum-sealing winter clothes—you squeeze out air to save space, and when you open the bag, every single fibre is still there. Lossy compression is like trimming tiny details your eyes or ears barely notice—the suitcase is tiny, though you cannot restore the trimmed bits.',
             bullets: [
-              'Digitising assets: converting analogue sound (ADC sampling rate & bit depth), images (raster pixel grid × colour depth vs mathematical SVG vectors), and video (frame rate fps × resolution).',
-              'Lossless compression (PNG, WebP lossless, FLAC, WAV, SVG): eliminates statistical redundancy without losing a single bit—ideal for text, UI logos, medical scans, and archival masters.',
-              'Lossy compression (JPEG, WebP lossy, MP3, AAC, MP4/H.264): discards imperceptible frequencies or colour detail for dramatic size reduction—ideal for web photos and video streaming.',
-              'Hardware requirements: high-resolution video/3D rendering demands fast multi-core CPUs, dedicated GPUs, high-speed NVMe SSDs, and colour-calibrated displays.',
+              'Lossless (PNG, FLAC, WAV/ZIP): reconstructs the original data bit-for-bit; ideal for logos, sharp text, medical images, and code.',
+              'Lossy (JPEG, MP3, MP4/H.264): discards subtle colour/sound detail to dramatically shrink files; ideal for photos, streaming music, and web video.',
+              'Vector graphics (SVG): store math paths instead of pixels, so logos stay razor-sharp at any zoom size.',
             ],
           },
           {
-            heading: 'How UI impacts UX & design tools',
+            heading: 'Design thinking: building for real users',
             explanation:
-              'User Interface (UI) is the visual and interactive controls; User Experience (UX) is how efficient, intuitive, and satisfying the product feels.',
-            bullets: [
-              'Clear hierarchy, consistent navigation, responsive layouts, readable contrast (WCAG AA), and fast feedback reduce cognitive load and improve UX.',
-              'Design tools & techniques: personas, user journey maps, low-fidelity wireframes, interactive prototypes, storyboards, and usability testing.',
-            ],
-          },
-        ],
-        formulas: [
-          '$\\text{Uncompressed Image (bytes)} = \\frac{\\text{Width} \\times \\text{Height} \\times \\text{Bit Depth}}{8}$',
-          '$\\text{Uncompressed Audio (bytes)} = \\text{Sample Rate (Hz)} \\times \\text{Bit Depth (bits)} \\times \\text{Channels} \\times \\frac{\\text{Duration (s)}}{8}$',
-        ],
-        table: {
-          caption: 'Common interactive media file formats',
-          headers: ['Media Type', 'Lossless / Vector', 'Lossy', 'Primary Enterprise Use'],
-          rows: [
-            ['Graphics / Icons', 'SVG (vector), PNG (transparency)', 'JPEG, WebP', 'SVG for crisp UI logos; WebP/JPEG for photography'],
-            ['Audio', 'WAV, FLAC', 'MP3, AAC', 'WAV/FLAC for editing masters; AAC/MP3 for streaming'],
-            ['Video', 'Uncompressed RAW / ProRes', 'MP4 (H.264 / H.265), WebM', 'RAW for editing; MP4/WebM for web playback'],
-          ],
-        },
-      },
-      {
-        id: 'ec-im-create',
-        title: 'Create interactive media systems',
-        syllabusTag: '11.1.3 · Design thinking, data journalism & interaction patterns',
-        summary:
-          'Building web-based interactive media applies design thinking iteratively alongside search, sort, filtering, and collaborative workflows.',
-        points: [
-          {
-            heading: 'Design thinking & data journalism',
-            explanation:
-              'Interactive works combine user-centred iteration with clear visual storytelling.',
-            bullets: [
-              'Data journalism: sourcing verified datasets, uncovering trends, and publishing interactive charts/maps where readers filter and inspect values directly.',
-              'Core web interaction patterns: social communication feeds, e-commerce search/sort/filter facets, and real-time game loops.',
-            ],
+              'Good interactive web systems (like data journalism stories or retail filters/search) follow Design Thinking: Empathise with users → Define the problem → Ideate sketches → Prototype wireframes → Test and refine.',
           },
         ],
         flow: {
-          caption: 'Design Thinking Process for UX/UI Systems',
+          caption: 'Design thinking cycle for UX/UI systems',
           steps: [
-            { title: 'Empathise', detail: 'User interviews, observation & accessibility needs' },
-            { title: 'Define', detail: 'Synthesise pain points & core problem statement' },
-            { title: 'Ideate', detail: 'Sketch wireframes, user flows & information architecture' },
-            { title: 'Prototype', detail: 'Build interactive front-end mockups & assets' },
-            { title: 'Test', detail: 'Usability trials, heuristic checks & iterate' },
+            { title: 'Empathise', detail: 'Understand user needs, habits & accessibility' },
+            { title: 'Define', detail: 'Pinpoint the exact problem & success criteria' },
+            { title: 'Ideate & Prototype', detail: 'Wireframe layouts & interactive flows' },
+            { title: 'Test & Refine', detail: 'Observe real users & fix friction' },
           ],
         },
-        recall: [
-          {
-            question: 'Why should an enterprise store its original product photos in PNG/RAW while serving WebP/JPEG on its storefront?',
-            answer: 'PNG/RAW preserves lossless master quality for future editing without generation loss, while lossy WebP/JPEG dramatically shrinks file sizes for fast page loads and lower bandwidth costs.',
-          },
-        ],
       },
     ],
   },
@@ -141,98 +96,80 @@ export const ENTERPRISE_COMPUTING_LEARN_MODULES: ModuleLearn[] = [
     year: 'Year 11',
     hours: '40 hrs',
     overview:
-      'Covers disruptive human-centric computing, IoT/IoMe and edge computing, cloud service models (IaaS, PaaS, SaaS) and workflows, network infrastructure, graph theory optimisation, SCADA, and securing enterprise and home networks.',
+      'Explains how devices connect across local and cloud networks, how IoT and edge computing work, how graph theory maps social and computer networks, what slows data down, and how to set up and secure a network.',
+    startHere:
+      'Every time you send a message, stream a video, or watch a smart watch sync to your phone, data travels across cables, Wi-Fi, and distant server farms. This module demystifies how those networks are built, measured, and secured.',
     examFocus: [
-      'Clearly distinguish Cloud Service Models (IaaS, PaaS, SaaS) and Cloud Deployment Models (Public, Private, Hybrid, On-Premises).',
-      'Apply the 4 Graph Theory concepts (adjacency, centrality, connectedness, weighted graphs) to optimising network routing and social networks.',
-      'Explain how IoT + Edge Computing + Machine Learning enable predictive maintenance and real-time automation (including SCADA).',
-      'Identify specific transmission barriers (distance, topography, physical/environmental interference) and mitigation strategies (fibre, repeaters, antenna alignment, QoS traffic scheduling).',
+      'Compare cloud models: SaaS (use ready apps), PaaS (rent platform to build apps), IaaS (rent raw servers/storage), and public vs private vs hybrid vs on-premises.',
+      'Understand IoT (Internet of Things), IoMe (wearables/personal sensors), edge computing, and SCADA (industrial control systems).',
+      'Apply graph theory ideas: nodes, edges, adjacency, centrality (key hubs), connectedness, and weighted graphs (distance/latency/cost).',
+      'Know network security basics: passwords, biometrics, MFA, TPM, firewalls, port management, VPNs, and disaster recovery.',
     ],
     sections: [
       {
-        id: 'ec-net-human-centric',
-        title: 'Human-centric computing, IoT & workflows',
-        syllabusTag: '11.2.1–2 · Disruptive tech, IoT/IoMe, cloud & digital workflows',
+        id: 'ec-net-cloud-iot',
+        title: 'Human-centric computing, IoT & cloud storage',
+        syllabusTag: 'EC-11 · Human-centric computing & enterprise workflows',
         summary:
-          'High-speed networks shifted computing from isolated desktops to mobile ecosystems, cloud workflows, and billions of connected IoT sensors.',
+          'Modern enterprises combine mobile apps, smart sensors, and cloud platforms so teams can collaborate from anywhere.',
         points: [
           {
-            heading: 'Disruptive technology, IoT / IoMe & start-up culture',
+            heading: 'IoT, IoMe, edge computing & start-up culture',
             explanation:
-              'Connected devices personalise services while pushing computation closer to data sources.',
+              'The Internet of Things (IoT) puts sensors and Wi-Fi chips into everyday objects (thermostats, factory motors, farm soil probes). When worn on your body (smartwatches, fitness trackers), it’s called the Internet of Me (IoMe).',
             bullets: [
-              'IoT vs IoMe: Internet of Things (IoT) connects physical sensors/actuators in factories, farms, and cities; Internet of Me (IoMe) centres wearable and personal smart devices around an individual user.',
-              'Edge computing: processing IoT sensor data locally near the device (e.g. autonomous car or factory controller) instead of sending every byte to distant cloud data centres—slashing latency and bandwidth.',
-              'Start-up culture: lean agility, tolerance for rapid iteration/failure, collaborative flat teams, and cloud-native scalability.',
+              'Edge computing: processing sensor data right next to the device (e.g. a factory camera spotting defects instantly) rather than waiting for a distant cloud server.',
+              'SCADA: industrial monitoring and control networks running power grids, water plants, and factories.',
+              'ML + IoT: pairing sensors with machine learning predicts machine breakdowns early, guides farm irrigation, and improves traffic flow.',
             ],
           },
           {
-            heading: 'Enterprise workflows & cloud storage',
+            heading: 'Cloud service models (IaaS, PaaS, SaaS) explained simply',
             explanation:
-              'Cloud platforms enable real-time remote collaboration, though raising governance, latency, and vendor lock-in considerations.',
+              'Instead of buying servers and stacking them in a back room, businesses rent computing power over the internet.',
+            analogy:
+              'Think of getting pizza. On-premises = growing wheat and baking at home (you manage everything). IaaS = renting a kitchen and oven (you bring the recipe and cook). PaaS = buying pre-made dough and toppings (you just assemble). SaaS = ordering a hot pizza delivered to your table (you just use it).',
             bullets: [
-              'Digital workflows: automated task delegation, versioned file sharing, and remote monitoring improve speed and flexibility, yet risk digital burnout and single-vendor dependence.',
-              'Data storage criteria: Capacity (scaling petabytes), Accessibility (role-based remote access), Location (data sovereignty/jurisdiction), Security (encryption at rest/in transit).',
+              'Public cloud (shared servers run by AWS/Azure/Google): cheap and scalable; Private cloud (dedicated to one organisation): tighter control; Hybrid cloud: mixes sensitive data on private servers with burst capacity in public cloud.',
             ],
           },
         ],
         table: {
-          caption: 'Cloud service & deployment models',
-          headers: ['Model', 'What Provider Manages', 'Enterprise Example & Use Case'],
+          caption: 'Cloud models at a glance',
+          headers: ['Model', 'You Manage', 'Provider Manages', 'Everyday Example'],
           rows: [
-            ['IaaS (Infrastructure)', 'Servers, storage, networking, virtualisation', 'AWS EC2 / Azure VMs — custom OS & app hosting'],
-            ['PaaS (Platform)', 'Hardware + OS + runtime + database engine', 'Heroku / Cloud Run — devs deploy code rapidly'],
-            ['SaaS (Software)', 'Entire application stack via browser/app', 'Microsoft 365, Xero, Salesforce — ready to use'],
-            ['Public vs Private vs Hybrid', 'Shared multi-tenant vs dedicated vs mixed', 'Hybrid keeps sensitive DBs on-prem & bursts web load to public cloud'],
+            ['IaaS (Infrastructure)', 'OS, runtime, apps, data', 'Physical servers, storage, network', 'Amazon EC2 virtual servers'],
+            ['PaaS (Platform)', 'Your app code & data', 'Servers, OS, database engine', 'Google App Engine / Heroku'],
+            ['SaaS (Software)', 'Your files & user settings', 'Everything from servers to app updates', 'Google Docs, Microsoft 365, Canva'],
           ],
         },
       },
       {
-        id: 'ec-net-architecture',
-        title: 'Network architecture, graph theory & security',
-        syllabusTag: '11.2.3–4 · Transmission, graph theory, SCADA, ML & network config',
+        id: 'ec-net-arch-security',
+        title: 'Network hardware, graph theory & securing home/enterprise networks',
+        syllabusTag: 'EC-11 · Network architecture & creating a secure network',
         summary:
-          'Enterprise networks combine physical transmission media, graph-based routing optimisation, IoT/SCADA protocols, and layered access controls.',
+          'Networks rely on physical transmission media, smart routing paths modelled with graphs, and layered locks to keep attackers out.',
         points: [
           {
-            heading: 'Transmission media, interference & optimisation',
+            heading: 'Transmission media & what slows signals down',
             explanation:
-              'Physical media choice dictates bandwidth, distance limits, and susceptibility to electromagnetic or environmental interference.',
+              'Data moves over copper Ethernet cables, fibre-optic glass strands (pulses of light—super fast over long distances), or wireless radio waves (Wi-Fi, Bluetooth, 4G/5G, microwave, satellite). Distance, hills (topography), concrete walls, and weather interfere with signals—fixed by better antenna placement, traffic filtering, QoS scheduling, and firmware updates.',
+          },
+          {
+            heading: 'Graph theory in social and computer networks',
+            explanation:
+              'Draw people or routers as dots (nodes/vertices) and connections as lines (edges).',
             bullets: [
-              'Transmission media: Twisted pair (Cat6/6a copper—cheap, short <100m runs, EMI-sensitive), Coaxial, Fibre-optic (light pulses—highest bandwidth, long distance, immune to EMI), Wireless (Wi-Fi, Bluetooth, 4G/5G cellular, Microwave/Satellite).',
-              'Interference factors: Distance (attenuation/signal loss), Topography (hills/valleys blocking line-of-sight), Physical barriers (concrete/metal walls), Environmental barriers (rain fade on satellite, solar interference).',
-              'Improving data flow: directional/high-gain antennae placement, traffic filtering, QoS flow scheduling, upgrading firmware/drivers, and reducing congestion.',
+              'Adjacency: which nodes connect directly.',
+              'Centrality: which node sits at the crossroads of the most paths (an influencer in a social graph, or a core switch whose failure splits the network).',
+              'Connectedness & Weighted graphs: assigning numbers (cost, distance, delay) to edges so routing algorithms find the fastest path.',
             ],
           },
           {
-            heading: 'Graph theory, IoT interoperability & ML integration',
+            heading: 'Practical network security checklist',
             explanation:
-              'Graph theory models networks mathematically as nodes (vertices) and links (edges) to optimise reliability and speed.',
-            bullets: [
-              'Adjacency: which nodes are directly connected to one another.',
-              'Centrality: identifying critical hub nodes (routers or key influencers) whose failure disrupts the whole network.',
-              'Connectedness: ensuring redundant alternate paths so single link failures do not isolate nodes.',
-              'Weighted graphs: assigning cost/latency/bandwidth weights to edges to compute shortest/fastest paths.',
-              'SCADA & IoT protocols: SCADA (Supervisory Control and Data Acquisition) monitors industrial plants/grids via protocols like MQTT, CoAP, HTTP, and Zigbee; pairing IoT with Machine Learning enables predictive maintenance, medical imaging support, smart traffic lights, and automated farm irrigation.',
-            ],
-          },
-          {
-            heading: 'Access control & securing enterprise / smart home networks',
-            explanation:
-              'Every connected endpoint introduces an attack surface requiring layered defence.',
-            bullets: [
-              'Authentication & hardware trust: strong passwords, biometrics, CAPTCHA (bot prevention), Trusted Platform Module (TPM cryptographic hardware chip), and automatic security patching.',
-              'Router, transmission & network hygiene: evaluating unsecured vs encrypted data transmission across infrastructure, disabling risky Universal Plug and Play (UPnP), configuring firewalls and port forwarding strictly, WPA3 Wi-Fi + strategic router positioning, VPNs for encrypted tunnelling, and automated off-site backups.',
-            ],
-          },
-        ],
-        formulas: [
-          '$\\text{Transmission Time (s)} = \\frac{\\text{File Size (bits)}}{\\text{Bandwidth (bits/s)}}$',
-        ],
-        recall: [
-          {
-            question: 'Why is Edge Computing preferred over pure cloud processing in an autonomous factory SCADA network?',
-            answer: 'Edge nodes process sensor telemetry locally with near-zero latency, enabling split-second safety shutoffs even if external internet connectivity drops, while reducing raw bandwidth uploaded to the cloud.',
+              'Setting up a safe network means naming devices clearly, updating firmware, disabling risky defaults like open UPnP (Universal Plug and Play), locking router ports, positioning Wi-Fi centrally, using VPNs for encrypted remote tunnels, and keeping offline backups.',
           },
         ],
       },
@@ -245,86 +182,68 @@ export const ENTERPRISE_COMPUTING_LEARN_MODULES: ModuleLearn[] = [
     year: 'Year 11',
     hours: '40 hrs',
     overview:
-      'Investigates the CIA triad (Confidentiality, Integrity, Availability), privacy principles, social engineering and cybercrime threats, layered hardware/software defences, quantitative risk matrices, and Australian cyber law and ethics.',
+      'Explains how data stays private and trustworthy (the CIA triad), how social engineering, phishing, evil twins, and botnets break in, how enterprises score risk using a risk matrix, and what laws govern data breaches.',
+    startHere:
+      'Why do hackers rarely "break through" encryption like in movies? Because it is much easier to trick a human into clicking a fake link or leaving a default password. Cybersecurity protects people, processes, and technology together.',
     examFocus: [
-      'Always map every cybersecurity breach onto the CIA Triad (Confidentiality, Integrity, Availability) and the 4 affected elements (Data, People, Processes, Technology).',
-      'Distinguish phishing (email), smishing (SMS), vishing (voice), and evil twins (rogue Wi-Fi hotspots mimicking legitimate networks).',
-      'Evaluate risks using Likelihood × Impact on a Risk Matrix and justify layered controls (MFA, least privilege, encryption, 3-2-1 backups, firewalls).',
-      'Cite key Australian legislation: Privacy Act 1988 (Cth) + Notifiable Data Breaches (NDB) scheme, Cybercrime Act 2001 (Cth), and Security of Critical Infrastructure Act 2018 (Cth).',
+      'Always evaluate breaches against the CIA Triad: Confidentiality (kept secret), Integrity (not altered), and Availability (accessible when needed).',
+      'Recognise common attacks: phishing, smishing (SMS phishing), evil twin rogue Wi-Fi hotspots, and botnets (armies of hijacked devices).',
+      'Know layered defences: encryption, MFA, biometrics, isolation, firewalls, antivirus, and tested disaster recovery backups.',
+      'Calculate risk level using Likelihood × Impact in a risk matrix and know Australian privacy/cybercrime laws.',
     ],
     sections: [
       {
-        id: 'ec-sec-privacy',
-        title: 'Understanding privacy, CIA triad & vulnerabilities',
-        syllabusTag: '11.3.1 · CIA triad, privacy, social networking & breach impacts',
+        id: 'ec-cyb-cia-threats',
+        title: 'Privacy, the CIA Triad & common cyber threats',
+        syllabusTag: 'EC-11 · Privacy, vulnerabilities & threats',
         summary:
-          'Security protects enterprise systems across Confidentiality, Integrity, and Availability while upholding user privacy and trust.',
+          'Every security incident breaks at least one of three pillars—Confidentiality, Integrity, or Availability—usually by exploiting human error, weak processes, or unpatched software.',
         points: [
           {
-            heading: 'Privacy, trust & the CIA triad',
+            heading: 'The CIA Triad: the three goals of security',
             explanation:
-              'Every security breach compromises one or more core pillars of information assurance.',
+              'Whenever you read about a data breach, ask which of these three failed:',
             bullets: [
-              'Confidentiality: ensuring data is only accessible to authorised parties (enforced via encryption, RBAC permissions, MFA).',
-              'Integrity: ensuring data remains accurate, complete, and unaltered in transit or storage (verified via cryptographic hashes, digital signatures, checksums).',
-              'Availability: ensuring systems and data remain reliably accessible when needed (protected via redundancy, DDoS mitigation, UPS, backups).',
-              'Social networking vulnerabilities: weak account access/password reuse, oversharing (OSINT reconnaissance), hosting platform flaws, identity theft, phishing, and evil twin rogue Wi-Fi hotspots intercepting login traffic.',
-              'Threat actor targets: Data (exfiltration/encryption), People (social engineering), Processes (weak onboarding/approval workflows), Technology (unpatched software/misconfigured cloud buckets).',
+              'Confidentiality: only authorised people can read the data (broken if customer passwords leak online).',
+              'Integrity: data hasn’t been secretly tampered with (broken if someone alters bank balances or medical doses).',
+              'Availability: legitimate users can access systems when needed (broken by ransomware locking files or a DDoS flood crashing a website).',
+            ],
+          },
+          {
+            heading: 'How attackers actually get in',
+            explanation:
+              'Threat actors target people just as often as code.',
+            bullets: [
+              'Phishing & Smishing: fake emails or text messages pretending to be your bank or delivery company to steal logins.',
+              'Evil twin: a fake free Wi-Fi hotspot named like a café’s network that intercepts everything you send.',
+              'Bots & Botnets: malware secretly hijacking thousands of devices to launch coordinated attacks.',
+              'Employee error: reusing weak passwords, clicking attachments, or leaving cloud buckets public.',
             ],
           },
         ],
       },
       {
-        id: 'ec-sec-awareness',
-        title: 'Security awareness, defences & risk management',
-        syllabusTag: '11.3.2 · Threats, layered controls & cyber risk matrix',
+        id: 'ec-cyb-risk-law',
+        title: 'Defences, risk matrices & cyber laws',
+        syllabusTag: 'EC-11 · Risk management, protection & cyber law',
         summary:
-          'Effective cyber risk management combines technical defences with ongoing staff awareness and structured risk-matrix prioritisation.',
+          'Because no organisation has infinite money, security teams score risks by likelihood and impact, apply layered defences, and follow mandatory breach-reporting laws.',
         points: [
           {
-            heading: 'Cybercrime threats & defence-in-depth strategies',
+            heading: 'Defence in depth & risk matrices',
             explanation:
-              'Enterprises counter external attackers and insider mistakes with overlapping physical, network, and identity controls.',
-            bullets: [
-              'Threats: Hacking (unauthorised intrusion), Phishing & Smishing (fraudulent emails/SMS), Scamming (BEC invoice fraud), Bots & Botnets (compromised zombie networks launching DDoS), and Insider/employee error (clicking malicious links, misdelivery).',
-              'Hardware & software controls: Isolation/network segmentation (VLANs, DMZ, air-gapping), Physical security (server cage locks, CCTV, swipe cards), Biometrics & Multi-Factor Authentication (MFA: something you know + have + are), Passwords & AES/TLS Encryption, Least-privilege permissions, 3-2-1 Backup & Disaster Recovery, Firewalls (packet filtering/stateful), and Antivirus/EDR anti-malware.',
-            ],
+              'Don’t rely on a single lock. Combine Multi-Factor Authentication (MFA—something you know + have + are), encryption, network isolation, firewalls, regular staff training, and tested backups. Use a risk matrix (Likelihood × Consequence) to fix high-impact, likely flaws first.',
           },
         ],
         widget: 'risk-matrix',
-      },
-      {
-        id: 'ec-sec-law-ethics',
-        title: 'Cyber law and ethics',
-        syllabusTag: '11.3.3 · Breach impacts, legislation & ethical disclosure',
-        summary:
-          'Breaches trigger cascading financial, operational, reputational, and statutory consequences under Australian privacy and cybercrime laws.',
-        points: [
-          {
-            heading: 'Impacts of breaches & statutory obligations',
-            explanation:
-              'Organisations face strict legal reporting duties and major regulatory penalties when personal data is exposed.',
-            bullets: [
-              'Breach impacts: Financial loss (ransom demands, remediation, share drop, fines), Reputational damage (customer churn), Operational disruption (halted manufacturing/services), Legal & regulatory action (OAIC penalties, class actions).',
-              'Ethical vs malicious hacking: ethical/white-hat penetration testing operates with explicit written authorisation and responsible vulnerability disclosure.',
-            ],
-          },
-        ],
         authorities: {
-          caption: 'Key Australian Cyber & Privacy Legislation',
+          caption: 'Key Australian cybersecurity & privacy laws',
           items: [
-            { name: 'Privacy Act 1988 (Cth) & APPs', kind: 'Legislation', summary: 'Regulates how APP entities collect, store, use, and secure personal information, including the Notifiable Data Breaches (NDB) scheme.' },
-            { name: 'Cybercrime Act 2001 (Cth)', kind: 'Legislation', summary: 'Criminalises unauthorised access, modification, or impairment of computer data and electronic communications.' },
-            { name: 'SOCI Act 2018 (Cth)', kind: 'Legislation', summary: 'Imposes mandatory cyber risk management and incident reporting on critical infrastructure (energy, health, banking, telecoms).' },
-            { name: 'Spam Act 2003 (Cth)', kind: 'Legislation', summary: 'Prohibits unsolicited commercial electronic messages without consent and functional unsubscribe mechanisms.' },
+            { name: 'Privacy Act 1988 (Cth) & APPs', kind: 'Legislation', summary: 'Sets 13 Australian Privacy Principles and the Notifiable Data Breaches scheme requiring prompt disclosure of serious leaks.' },
+            { name: 'Cybercrime Act 2001 (Cth)', kind: 'Legislation', summary: 'Criminalises unauthorised access, data modification, and impairment of computer systems.' },
+            { name: 'SOCI Act 2018 (Cth)', kind: 'Legislation', summary: 'Requires critical infrastructure (energy, hospitals, telcos) to maintain strict cyber risk programs.' },
           ],
         },
-        recall: [
-          {
-            question: 'What must an Australian organisation do under the Notifiable Data Breaches (NDB) scheme if an eligible breach occurs?',
-            answer: 'If unauthorised access or disclosure is likely to result in serious harm to individuals, the organisation must promptly notify affected individuals and the Office of the Australian Information Commissioner (OAIC).',
-          },
-        ],
       },
     ],
   },
@@ -335,98 +254,76 @@ export const ENTERPRISE_COMPUTING_LEARN_MODULES: ModuleLearn[] = [
     year: 'Year 12',
     hours: '30 hrs',
     overview:
-      'Covers data types and measurement scales (nominal, ordinal, interval, ratio), structured vs unstructured datasets, Big Data (3Vs), blockchain verification, data quality/ethics/Indigenous data sovereignty, spreadsheets/dashboards, and relational SQL databases.',
+      'Covers types and scales of data (qualitative vs quantitative, NOIR levels), sampling and data quality, blockchain and big data (volume, variety, velocity), Indigenous data sovereignty, spreadsheet dashboards, and relational databases with SQL.',
+    startHere:
+      'Raw facts on their own—like a list of 10,000 timestamps or temperatures—mean nothing until we clean, organise, and query them. Data science turns messy raw numbers and text into reliable answers.',
     examFocus: [
-      'Identify the 4 levels of measurement accurately: Nominal (categories), Ordinal (ranked order), Interval (equal intervals, arbitrary zero e.g. °C), Ratio (true zero e.g. income, weight).',
-      'Explain the 3Vs of Big Data (Volume, Variety, Velocity) and distinguish data warehouses (structured, schema-on-write) from data swamps (unmanaged data lakes).',
-      'Design a normalised relational database using Primary Keys (PK), Foreign Keys (FK), Data Dictionaries, and SQL (SELECT, FROM, WHERE, JOIN, ORDER BY, GROUP BY).',
-      'Explain Indigenous Data Sovereignty (CARE Principles alongside FAIR) and ICIP obligations.',
+      'Classify measurement scales (NOIR): Nominal (labels), Ordinal (ordered ranks), Interval (equal steps, arbitrary zero like °C), Ratio (true zero like height/cost).',
+      'Check data quality: accuracy, validity, reliability, bias, metadata, ICIP, and Aboriginal and Torres Strait Islander data sovereignty.',
+      'Understand Big Data’s 3 Vs (Volume, Variety, Velocity) and how blockchain creates tamper-evident shared ledgers.',
+      'Design relational databases (primary/foreign keys, data dictionaries) and write basic SQL queries (`SELECT`, `FROM`, `WHERE`, `ORDER BY`).',
     ],
     sections: [
       {
-        id: 'ec-ds-collect-store',
-        title: 'Collecting, storing and analysing data',
-        syllabusTag: '12.1.1 · Measurement scales, Big Data, blockchain & storage',
+        id: 'ec-ds-types-quality',
+        title: 'Data types, measurement scales (NOIR) & data quality',
+        syllabusTag: 'EC-12 · Collecting, storing & data quality',
         summary:
-          'Modern enterprises collect structured and unstructured data at massive scale, requiring sound sampling, verification, and fit-for-purpose storage architectures.',
+          'Before building a chart or database, you have to know what kind of data you collected—and whether you can actually trust it.',
         points: [
           {
-            heading: 'Data types, measurement levels & quality criteria',
+            heading: 'Quantitative vs Qualitative & the NOIR scales',
             explanation:
-              'Choosing valid statistical methods depends on whether data is qualitative or quantitative and its measurement scale.',
+              'Qualitative data describes qualities or categories (words, colours, survey comments). Quantitative data is numeric (counts or measurements). Every variable sits on one of four NOIR levels:',
             bullets: [
-              'Qualitative (categorical) vs Quantitative (discrete integers vs continuous decimals).',
-              'Structured vs Unstructured: structured data fits fixed relational tables (SQL rows/columns); unstructured data lacks predefined schema (videos, emails, social posts, memes, emoticons, likes).',
-              'Evaluating sources & informatics: informatics applies computational analysis to uncover deeper understanding across Relevance, Accuracy, Validity (measures what it claims), and Reliability (consistent repeatability), while watching for errors, uncertainty, sampling bias, and raw vs processed manipulation.',
+              'Nominal (names/categories with no order): eye colour, postcode, favourite sport.',
+              'Ordinal (categories with a clear order, uneven gaps): 1st/2nd/3rd place, "Disagree / Neutral / Agree".',
+              'Interval (numeric with equal steps, NO true zero): Celsius temperature ($20^\\circ\\text{C}$ is not "twice as hot" as $10^\\circ\\text{C}$).',
+              'Ratio (numeric with equal steps AND a true zero): height, price, age, download speed ($0$ means none).',
             ],
           },
           {
-            heading: 'Big Data, data warehousing, blockchain & storage methods',
+            heading: 'Bias, Big Data, Blockchain & Data Sovereignty',
             explanation:
-              'Scale introduces major engineering and ethical trade-offs.',
+              'Garbage in, garbage out: skewed sampling (only surveying social media users) or uncleaned "data swamps" lead to bad predictions.',
             bullets: [
-              'Big Data 3Vs: Volume (terabytes/petabytes), Variety (structured + unstructured streams), Velocity (real-time streaming speed).',
-              'Privacy & security UI features: autofill convenience (risking sensitive exposure), public vs private connections, opt-in/opt-out checkboxes, and opaque terms of agreement.',
-              'Data warehousing & data mining: centralising cleaned historical enterprise data from multiple sources to discover hidden correlations via ML—requiring safeguards against digital-footprint overreach.',
-              'Blockchain: distributed, cryptographically linked immutable ledger verifying transactions without a central authority—applied to online voting, verifiable digital identities, supply-chain tracking, and tamper-evident recordkeeping.',
-              'Storage evaluation: Local storage (low latency, single-point failure), Cloud storage (elastic scalability, remote access, recurring opex), Portable media (offline transport, high loss/theft risk), Data warehouses (optimised for analytical queries across historical data).',
-            ],
-          },
-        ],
-        table: {
-          caption: 'Stevens’ 4 Levels of Measurement',
-          headers: ['Level', 'Properties', 'Permitted Operations', 'Examples'],
-          rows: [
-            ['Nominal', 'Named categories; no order', 'Count / Mode', 'Postcodes, eye colour, product category'],
-            ['Ordinal', 'Ordered ranks; unequal gaps', 'Median / Rank', 'Likert scale (1–5), star ratings, finishing place'],
-            ['Interval', 'Equal intervals; no true zero', 'Mean / + / -', 'Temperature (°C / °F), calendar years'],
-            ['Ratio', 'Equal intervals; true zero exists', 'Ratios / × / ÷', 'Revenue ($), file size (MB), age, response time'],
-          ],
-        },
-      },
-      {
-        id: 'ec-ds-quality',
-        title: 'Data quality, ethics & data sovereignty',
-        syllabusTag: '12.1.2 · Bias, privacy, ICIP & Indigenous Data Sovereignty',
-        summary:
-          'High-integrity data governance addresses algorithmic bias, metadata transparency, copyright, and Indigenous Data Sovereignty.',
-        points: [
-          {
-            heading: 'Ethical, legal & cultural responsibilities',
-            explanation:
-              'Poorly curated datasets create "data swamps" and perpetuate real-world discrimination.',
-            bullets: [
-              'Social & ethical risks: biased training sets skewing predictions, stripping context metadata, ignoring copyright/attribution, misleading timeframes or behavioural signals, educating users to raise data literacy, and weak governance creating data swamps.',
-              'Indigenous Data Sovereignty: the right of Aboriginal and Torres Strait Islander Peoples to govern the collection, ownership, and application of data about their communities, lands, and resources (guided by CARE Principles: Collective benefit, Authority to control, Responsibility, Ethics).',
+              'Big Data 3 Vs: Volume (massive scale), Variety (structured tables + unstructured video/tweets/likes), Velocity (real-time streaming).',
+              'Blockchain: a shared, append-only ledger chained with cryptographic hashes—useful for verifying supply-chain items, credentials, or recordkeeping without one central gatekeeper.',
+              'Data Sovereignty & ICIP: recognising the right of Aboriginal and Torres Strait Islander Peoples to govern how data about their communities, lands, and culture is collected, stored, and shared.',
             ],
           },
         ],
       },
       {
-        id: 'ec-ds-processing',
-        title: 'Processing and presenting data (Spreadsheets & SQL)',
-        syllabusTag: '12.1.3 · Dashboards, data dictionaries, relational DBs & ML',
+        id: 'ec-ds-spreadsheets-sql',
+        title: 'Spreadsheets, relational databases & writing SQL from scratch',
+        syllabusTag: 'EC-12 · Processing & presenting data',
         summary:
-          'Spreadsheets enable rapid what-if modelling and pivot dashboards, while relational databases eliminate redundancy using linked tables and SQL.',
+          'Spreadsheets (with pivot tables, slicers, and what-if models) handle fast analysis, while relational databases prevent duplicate mess by splitting data into linked tables.',
         points: [
           {
-            heading: 'Spreadsheets vs Flat-File vs Relational Databases',
+            heading: 'Why relational databases beat flat files',
             explanation:
-              'Relational architecture prevents update, insertion, and deletion anomalies common in flat spreadsheets.',
+              'In a single giant spreadsheet (flat file), a customer’s address gets typed 50 times—if they move, half the rows go stale. A relational database stores Customers in one table and Orders in another, linked by a unique ID.',
             bullets: [
-              'Spreadsheets: multi-sheet linking, conditional formatting, data comparisons, statistical functions, what-if goal seek, pivot tables, slicers, forms/reports, and charts.',
-              'Flat-file vs Relational: a flat-file stores everything in one table (causing duplicate data); a relational database splits entities into normalised tables linked via Primary Keys (unique row ID) and Foreign Keys (matching PK in another table), documented in a Data Dictionary (field name, data type, format, size, validation rules) and surfaced through user forms and reports.',
-              'ML & statistical modelling: regression, classification, and clustering uncover non-obvious patterns in big data to forecast churn, demand, or fraud.',
+              'Primary Key (PK): unique ID for each row in its own table (e.g. `CustomerID`).',
+              'Foreign Key (FK): a column in another table pointing back to that Primary Key.',
+              'Data Dictionary: the blueprint listing every field’s name, data type (text, integer, date, boolean), length, and validation rule.',
             ],
+            workedExample: {
+              title: 'Reading a basic SQL query step by step',
+              problem: 'List the names and scores of Year 12 students scoring over 85, highest first.',
+              steps: [
+                '`SELECT Name, Score` chooses which columns to show.',
+                '`FROM Students` tells the database which table to read.',
+                '`WHERE Year = 12 AND Score > 85` filters only matching rows.',
+                '`ORDER BY Score DESC;` sorts from highest to lowest.',
+              ],
+              answer: '`SELECT Name, Score FROM Students WHERE Year = 12 AND Score > 85 ORDER BY Score DESC;`',
+            },
           },
         ],
         widget: 'sql-sandbox',
-        recall: [
-          {
-            question: 'What is the difference between a Primary Key and a Foreign Key in a relational database?',
-            answer: 'A Primary Key uniquely identifies every record within its own table (never null or duplicated), whereas a Foreign Key is a field in a child table referencing the Primary Key of a parent table to link related records.',
-          },
-        ],
       },
     ],
   },
@@ -437,67 +334,47 @@ export const ENTERPRISE_COMPUTING_LEARN_MODULES: ModuleLearn[] = [
     year: 'Year 12',
     hours: '30 hrs',
     overview:
-      'Examines how visualisations simplify complex datasets to tell accurate stories, Online Analytical Processing (OLAP), data integrity and bias, interrogating outliers, and designing user-centred dashboards.',
+      'Explains how charts, dashboards, and OLAP turn complex datasets into clear visual stories—while guarding against misleading axes, outliers, unconscious bias, and weak data integrity.',
+    startHere:
+      'A wall of 5,000 spreadsheet numbers hides patterns; one well-chosen chart reveals them in two seconds. Yet a misleading chart can trick people just as fast. This module teaches how to both design honest visuals and question bad ones.',
     examFocus: [
-      'Explain OLAP (Online Analytical Processing) operations—Slice, Dice, Roll-up, Drill-down, Pivot—for multi-dimensional analysis across data warehouses.',
-      'Spot misleading visualisations and bias: truncated y-axes, cherry-picked timeframes, misleading area scaling, or ignored outliers.',
-      'Select the right chart type for the data relationship (line = time trend, bar = category comparison, scatter = correlation, choropleth/map = spatial, treemap = hierarchy).',
+      'Understand OLAP (Online Analytical Processing): slicing, dicing, and drilling down through multi-dimensional data cubes.',
+      'Spot bias and misleading visuals: truncated y-axes, cherry-picked timeframes, outliers distorting averages, and missing source metadata.',
+      'Match visualisations to the story: line charts for trends over time, bar charts for category comparisons, scatter plots for correlations.',
     ],
     sections: [
       {
-        id: 'ec-dv-story',
-        title: 'Using data to tell a story & OLAP',
-        syllabusTag: '12.2.1 · Purposes, OLAP, warehousing, integrity & bias',
+        id: 'ec-dv-story-integrity',
+        title: 'Telling honest stories with data, OLAP & bias',
+        syllabusTag: 'EC-12 · Data storytelling, OLAP & interrogation',
         summary:
-          'Data visualisation translates dense tables into immediate visual insight while demanding rigorous checks for integrity, source ownership, and bias.',
+          'Great visualisations simplify complexity without hiding uncertainty or distorting scale.',
         points: [
           {
-            heading: 'Purpose, OLAP & enterprise warehousing',
+            heading: 'OLAP, data warehouses & interrogating charts',
             explanation:
-              'Visual analytics connects historical warehouse trends with live operational metrics.',
+              'Enterprise data warehouses collect historical records from across a company so OLAP tools can slice sales by region, product, and month in seconds.',
             bullets: [
-              'Purposes: simplifying complex numbers, telling a clear narrative, highlighting anomalies/key findings, and supporting rapid executive decisions.',
-              'OLAP (Online Analytical Processing): multi-dimensional data cube exploration allowing users to Slice (select one dimension), Dice (filter multiple dimensions), Drill-down (summary → granular detail), Roll-up (aggregate detail → summary), and Pivot (rotate axes).',
-              'Data integrity & bias: verify ownership, authoritative source, validation rules, and guard against unconscious selection bias or misleading axis scaling.',
+              'Interrogating a chart: ask who funded it, check whether axes start at zero, look for outliers pulling the mean up, and verify sample size.',
+              'UX for visualisations: tailor chart complexity to the audience, support interactive filtering/live updates, and protect sensitive source data with access controls and backups.',
             ],
-          },
-        ],
-      },
-      {
-        id: 'ec-dv-interpret-ux',
-        title: 'Interpreting visualisations, UX & creation',
-        syllabusTag: '12.2.2–4 · Software tools, interrogation, UX/UI & security',
-        summary:
-          'Effective dashboards pair appropriate analytics tools with interactive filtering, outlier awareness, accessible colour palettes, and secure data pipelines.',
-        points: [
-          {
-            heading: 'Software tools, interrogation & UX design',
-            explanation:
-              'Analysts must question what is shown—and what is hidden—before drawing conclusions.',
-            bullets: [
-              'Tool comparison: Spreadsheets (fast internal dashboards), Presentation software (static storytelling), Analytics-as-a-Service (Power BI, Tableau, Looker—live cloud connectors), Custom software (D3.js/WebGL for bespoke interactive journalism).',
-              'Interrogating data: examine aggregation level (averages can hide bimodal splits), filters applied, and outliers (genuine breakthroughs vs sensor glitches distorting means).',
-              'UX/UI principles: match visual complexity to audience expertise, support live drill-down customisation, avoid colour-only encoding (use labels/shapes for colour-blind accessibility), and protect underlying data via RBAC and encrypted backups.',
-            ],
+            commonMistake: {
+              misconception: 'Picking the fanciest 3D pie chart makes a dashboard more impressive.',
+              correction:
+                '3D effects and crowded pie slices distort proportions. Simple bar, line, and scatter charts almost always communicate faster and more accurately.',
+            },
           },
         ],
         table: {
-          caption: 'Selecting the right chart for data stories',
-          headers: ['Chart Type', 'Best Suited For', 'Watch Out For'],
+          caption: 'Choosing the right chart for your story',
+          headers: ['Goal', 'Best Chart', 'Avoid When...'],
           rows: [
-            ['Line Chart', 'Continuous trends over time', 'Truncated y-axis exaggerating small shifts'],
-            ['Bar / Column Chart', 'Comparing discrete categories', 'Non-zero baseline distorting bar ratios'],
-            ['Scatter Plot', 'Correlation & outliers between 2 numeric variables', 'Confusing correlation with causation'],
-            ['Pie / Donut Chart', 'Simple part-to-whole (≤ 5 slices)', 'Too many slices or 3D tilt distortion'],
-            ['Heatmap / Choropleth', 'Density or geographic variation', 'Raw counts vs per-capita normalisation'],
+            ['Trend over time', 'Line chart', 'Categories have no time or continuous order'],
+            ['Compare categories', 'Horizontal/vertical bar chart', 'Y-axis is truncated so tiny gaps look huge'],
+            ['Relationship between two numbers', 'Scatter plot', 'Data is purely categorical'],
+            ['Part-to-whole (few slices)', 'Stacked bar or clean pie (≤5 slices)', 'You have 12 tiny slices that look identical'],
           ],
         },
-        recall: [
-          {
-            question: 'How does drilling down in an OLAP dashboard help an enterprise manager?',
-            answer: 'Drilling down moves from a high-level summary (e.g. annual national sales) down to granular levels (state → store → product SKU → daily transactions) to pinpoint exactly where performance changed.',
-          },
-        ],
       },
     ],
   },
@@ -508,77 +385,48 @@ export const ENTERPRISE_COMPUTING_LEARN_MODULES: ModuleLearn[] = [
     year: 'Year 12',
     hours: '30 hrs',
     overview:
-      'Explores Decision Support Systems (DSS), rule-based vs probabilistic Expert Systems, inference engines (forward & backward chaining), intelligent hardware (sensors, actuators, biometrics, haptics), computational thinking, IoT/AI surveillance, and building smart systems.',
+      'Demystifies Decision Support Systems (DSS) and Expert Systems—showing how knowledge bases, IF-THEN rules, forward vs backward chaining, fuzzy logic, sensors/actuators, and modern AI/neural networks help enterprises make decisions.',
+    startHere:
+      'When your phone suggests the fastest route home, a hospital flags a risky scan, or a smart greenhouse turns on sprinklers automatically, an intelligent system is making decisions. This module opens the hood to show how rule-based logic and modern AI actually reason.',
     examFocus: [
-      'Distinguish Decision Support Systems (help humans decide structured/semi-structured/unstructured problems) from Expert Systems (emulate specialist human reasoning using Knowledge Base + Inference Engine + UI).',
-      'Compare Forward Chaining (data-driven: facts → rules → conclusion) vs Backward Chaining (goal-driven: hypothesis → rules → verify facts).',
-      'Explain how expert systems evolved from deterministic IF-THEN rules to probabilistic neural networks and fuzzy logic (certainty factors).',
-      'Use all 4 pillars of Computational Thinking (Decomposition, Pattern Recognition, Abstraction, Algorithms) when designing smart systems.',
+      'Distinguish structured (clear automated rules), semi-structured (rules + human judgement), and unstructured (pure human judgement) decisions.',
+      'Know the 3 parts of an expert system: Knowledge base (facts + IF-THEN rules), Inference engine (forward vs backward chaining), and User Interface.',
+      'Compare reasoning styles: forward chaining (facts → conclusion), backward chaining (hypothesis → check facts), fuzzy logic, and certainty factors.',
+      'Understand hardware (sensors gather input, microcontrollers decide, actuators/motors act) and ethics (surveillance, bias, automation & jobs).',
     ],
     sections: [
       {
-        id: 'ec-is-applications',
-        title: 'Systems, expert architectures & hardware',
-        syllabusTag: '12.3.1 · DSS, expert systems, inference engines & hardware',
+        id: 'ec-is-expert-inference',
+        title: 'Decision support, expert systems & how inference engines think',
+        syllabusTag: 'EC-12 · Applications & inference techniques',
         summary:
-          'Intelligent systems combine domain knowledge bases, inference engines, machine learning, and physical sensors/actuators to automate decisions and augment human judgement.',
+          'Traditional expert systems capture human specialist knowledge as explicit rules, while modern AI adds probability and neural networks trained on vast data.',
         points: [
           {
-            heading: 'Decision Support Systems & Expert Systems',
+            heading: 'Knowledge base + Inference engine = Expert system',
             explanation:
-              'Enterprises classify decisions by predictability before choosing automated or human-assisted tools.',
+              'An expert system splits what it knows from how it reasons.',
             bullets: [
-              'Decision types: Structured (automated, deterministic—e.g. reorder stock when qty < 50), Semi-structured (finite rules + human judgement—e.g. loan approval scoring), Unstructured (complex open-ended judgement—e.g. corporate M&A strategy).',
-              'Expert system components: Knowledge Base (domain facts + IF-THEN rules / certainty factors), Inference Engine (reasoning mechanism), and User Interface (queries user and explains reasoning).',
-              'Inference techniques: Forward vs Backward chaining, Truth maintenance (updating conclusions when facts change), Hypothetical reasoning (testing "what-if" scenarios), Heuristic rules-of-thumb & Fuzzy logic (degrees of truth 0.0–1.0 rather than strict binary), and Ontology classification (formal concept hierarchies).',
-              'Evolution to probability, IoT & Industry 4.0: faster GPUs, vast datasets, cheaper hardware, neural networks, webometrics, IoT/IoMe, and Industry 4.0 smart manufacturing shifted systems from rigid rules to scheduling, planning, and probabilistic learning.',
+              'Knowledge Base: stores facts and IF-THEN rules written with domain experts (e.g. `IF engine_cranks = false AND battery_voltage < 11V THEN fault = flat_battery`).',
+              'Forward chaining (data-driven): start with known symptoms/facts and fire matching rules until you reach a conclusion.',
+              'Backward chaining (goal-driven): start with a guess ("Is it a flat battery?") and work backward checking if the required facts are true.',
+              'Beyond strict Yes/No: Certainty factors attach confidence (e.g. 0.8), while Fuzzy logic handles shades of grey ("warm" vs "hot") instead of rigid cutoffs.',
             ],
+            analogy:
+              'Forward chaining is like a detective looking at clues on the floor and figuring out what happened. Backward chaining is like suspecting one culprit and checking whether the alibi holds up.',
           },
           {
-            heading: 'Intelligent hardware, computational thinking & disruption',
+            heading: 'Smart hardware, IoT automation & ethics',
             explanation:
-              'Physical smart systems bridge software reasoning and real-world action.',
-            bullets: [
-              'Hardware: Sensors (detect light, temp, motion, moisture) → Microcontrollers (Arduino/ESP32/PLC process inputs) → Actuators & Motors (execute physical movement/valves), alongside Biometrics, Haptics, Touch and gesture, VR/AR, and Voice interfaces.',
-              'Computational thinking: Decomposition (breaking big system into sub-problems), Pattern recognition (spotting recurring trends), Abstraction (hiding irrelevant detail), Algorithms (step-by-step logic/flowcharts/DFDs).',
-              'Disruptive & ethical impacts: workforce automation/reskilling, algorithmic bias, deepfakes, digital distraction vs multitasking, and accountability when autonomous systems fail.',
-            ],
-          },
-        ],
-        table: {
-          caption: 'Categories of organisational decision-making',
-          headers: ['Decision Category', 'Characteristics', 'Supporting System'],
-          rows: [
-            ['Structured', 'Routine, repeatable, clear rules', 'Automated rule-based / TPS'],
-            ['Semi-Structured', 'Mix of data models & human judgement', 'Decision Support System (DSS)'],
-            ['Unstructured', 'Novel, ambiguous, strategic judgement', 'Executive dashboards + human expertise'],
-          ],
-        },
-      },
-      {
-        id: 'ec-is-data-create',
-        title: 'Data, surveillance & creating intelligent systems',
-        syllabusTag: '12.3.2–3 · IoT networks, surveillance, IF-THEN rules & certainty factors',
-        summary:
-          'Smart networks filter relevant from surplus sensor telemetry, power large-scale monitoring/surveillance, and apply certainty-weighted IF-THEN trees.',
-        points: [
-          {
-            heading: 'IoT infrastructure, surveillance & building smart systems',
-            explanation:
-              'Intelligent networks require careful filtering of surplus telemetry and clear ethical guardrails around surveillance.',
-            bullets: [
-              'Relevant vs surplus data: edge filtering discards redundant background sensor noise while forwarding critical anomalies for AI optimisation.',
-              'Simulation, analytics & efficiency: education and training flight/medical simulators, business analytics, digital twins, supercomputers, digital assistants, autonomous vehicles, and streaming services.',
-              'Surveillance applications: closed circuit television (CCTV) facial recognition, biometric scanning, customer loyalty schemes, fraud prevention, alongside malicious network sniffing and online trolling.',
-              'Building expert logic: writing verified IF-THEN rule bases, assigning Certainty Factors ($CF \\in [-1, +1]$) to handle uncertainty, and evaluating predicted vs actual outcomes.',
-            ],
+              'Intelligent systems connect software brains to the physical world via sensors (temperature, motion, cameras), microcontrollers, and actuators/motors—while raising real ethical issues around CCTV/biometric surveillance, algorithmic bias, distraction, and job automation.',
           },
         ],
         widget: 'expert-system',
         recall: [
           {
-            question: 'When is Backward Chaining preferred over Forward Chaining in an expert system?',
-            answer: 'Backward chaining is preferred in diagnostic or verification tasks (e.g. medical diagnosis or troubleshooting a specific fault) where there are fewer target hypotheses than raw input facts.',
+            question: 'When is backward chaining more efficient than forward chaining?',
+            answer:
+              'When you already have a specific diagnosis or goal to test (e.g. checking if a customer qualifies for a specific loan) so the system only asks questions relevant to that goal.',
           },
         ],
       },
@@ -591,79 +439,49 @@ export const ENTERPRISE_COMPUTING_LEARN_MODULES: ModuleLearn[] = [
     year: 'Year 12',
     hours: '30 hrs',
     overview:
-      'Guides the end-to-end planning, development, implementation, and evaluation of a major enterprise computing solution—integrating Gantt charts, DFDs, development methodologies, conversion strategies, and verification/validation.',
+      'Guides you through planning, building, testing, and evaluating a real enterprise system from start to finish—choosing between Waterfall, Agile, Prototyping, End-User, and Outsourcing approaches and using diagrams and test plans.',
+    startHere:
+      'Knowing concepts is half the story; building an actual working solution for real users is where everything clicks. This module walks through the four project stages from fuzzy idea to tested, maintainable product.',
     examFocus: [
-      'Know the 5 Development Approaches (Waterfall, Agile, Prototyping, End-User, Outsourcing) and justify which suits changing vs fixed client requirements.',
-      'Distinguish Verification ("Did we build the system right?" — meets specs, unit/system testing) from Validation ("Did we build the right system?" — meets real user needs, UAT).',
-      'Compare the 4 System Implementation / Conversion methods (Direct, Parallel, Phased, Pilot) by risk, cost, and downtime.',
+      'Follow the 4 project phases: Identifying & defining → Researching & planning → Producing & implementing → Testing & evaluating.',
+      'Choose the right development approach: Waterfall (strict sequential phases), Agile (short iterative sprints), Prototyping (quick mockups for feedback), End-user, or Outsourcing.',
+      'Apply planning tools: Gantt charts, data flow diagrams (DFDs), system flowcharts, decision trees, process diaries, and test data (normal, boundary, abnormal).',
+      'Distinguish Verification (did we build the system right—no crashes/bugs?) from Validation (did we build the right system for the client’s real needs?).',
     ],
     sections: [
       {
-        id: 'ec-proj-define-plan',
-        title: 'Identifying, defining, researching & planning',
-        syllabusTag: '12.4.1–2 · Problem definition, Gantt charts, DFDs & global teams',
+        id: 'ec-proj-lifecycle',
+        title: 'From idea to tested system: project methods & verification',
+        syllabusTag: 'EC-12 · Project lifecycle & development approaches',
         summary:
-          'Successful enterprise projects begin with clear client scope, realistic scheduling, system modelling diagrams, and distributed collaboration tools.',
+          'Successful tech projects rely on clear client communication, the right build method, and disciplined testing before launch.',
         points: [
           {
-            heading: 'Project management tools & modern enterprise work',
+            heading: 'Picking the right development approach',
             explanation:
-              'Projects increasingly span remote, freelance, and offshore teams using cloud collaboration.',
+              'Different projects need different ways of working:',
             bullets: [
-              'Planning tools: Gantt charts (visualising task durations, dependencies, and critical path), time/task action plans, budgets, process diaries (tracking ongoing decisions and evaluations), and online collaboration (Git, Jira, Kanban boards).',
-              'Requirements & system modelling: stakeholder interviews, surveys, analytical reports, Context Diagrams & Data Flow Diagrams (DFDs—showing external entities, processes, data stores, and data flows), System Flowcharts (physical hardware/media/logic), and Decision Trees.',
-              'Changing enterprise nature: remote work, freelance contractors, offshore development (24-hour follow-the-sun coding vs timezone/communication challenges), and lean start-up agility.',
+              'Waterfall (structured): step-by-step sequence; great when requirements are fixed and safety/compliance matters, slow if needs change.',
+              'Agile: short 1–2 week sprints delivering working slices early with frequent client feedback—ideal when requirements evolve.',
+              'Prototyping: build quick visual mockups early so clients can react before full coding starts.',
+              'End-user / Outsourcing: staff build simple tools themselves (fast, small scale) vs hiring external specialists (saves internal time, needs tight contracts).',
             ],
+          },
+          {
+            heading: 'Testing: Verification vs Validation',
+            explanation:
+              'Test with normal inputs, boundary values (right on the edge, like age = 0 or 18), and abnormal/invalid inputs (letters in a phone field) to verify code reliability, then validate with real users and operation/maintenance guides.',
           },
         ],
         flow: {
-          caption: 'Enterprise Project Lifecycle',
+          caption: 'The four stages of an enterprise computing project',
           steps: [
-            { title: '1. Identify & Define', detail: 'Problem statement, feasibility & Gantt schedule' },
-            { title: '2. Research & Plan', detail: 'Interviews, DFDs, system flowcharts & budget' },
-            { title: '3. Produce & Implement', detail: 'Build via Agile/Waterfall, train & convert' },
-            { title: '4. Test & Evaluate', detail: 'Test data verification, validation & maintenance' },
+            { title: 'Identify & Define', detail: 'Scope problem, client needs & feasibility' },
+            { title: 'Research & Plan', detail: 'Gantt chart, DFDs, budget & method choice' },
+            { title: 'Produce & Implement', detail: 'Build, integrate, train & deploy' },
+            { title: 'Test & Evaluate', detail: 'Verify test data & validate user impact' },
           ],
         },
-      },
-      {
-        id: 'ec-proj-build-test',
-        title: 'Producing, implementing, testing & evaluating',
-        syllabusTag: '12.4.3–4 · Development approaches, conversion & verification/validation',
-        summary:
-          'Selecting the right development and rollout methodology minimises operational risk while thorough test data confirms accuracy and usability.',
-        points: [
-          {
-            heading: 'Development approaches & implementation conversion',
-            explanation:
-              'Teams choose development and cutover methods based on budget, deadline, and risk tolerance.',
-            bullets: [
-              'Implementation planning: applying design thinking, storyboards, risk analysis, hardware/software integration, and user training before rollout.',
-              'Testing methodologies: unit/module testing, integration testing, volume/stress testing, and User Acceptance Testing (UAT) using normal, boundary, and erroneous test data.',
-              'Verification vs Validation: Verification checks technical compliance with specifications; Validation confirms the live system solves the client’s actual business problem.',
-              'Ongoing maintenance: modifying designs to improve functionality alongside corrective (bug fixes), adaptive (new OS/laws), and perfective (performance/UX enhancements) maintenance, supported by clear user and technical documentation.',
-            ],
-          },
-        ],
-        table: {
-          caption: 'Development methodologies & system conversion methods',
-          headers: ['Method', 'How It Works', 'Key Trade-off'],
-          rows: [
-            ['Waterfall (Structured)', 'Sequential stages signed off in order', 'Clear documentation; inflexible to late requirement changes'],
-            ['Agile', 'Short iterative sprints with continuous client feedback', 'Highly adaptive; requires active client involvement'],
-            ['Prototyping', 'Working mockup refined with users before final build', 'Clarifies UX early; risk of shipping messy prototype code'],
-            ['Direct Conversion', 'Old system switched off, new on immediately', 'Lowest cost; highest risk if new system fails'],
-            ['Parallel Conversion', 'Both old and new run together temporarily', 'Safest fallback; double data-entry workload & cost'],
-            ['Phased Conversion', 'Roll out module-by-module over time', 'Lower risk per step; prolonged transition period'],
-            ['Pilot Conversion', 'Full new system trialled in one branch/department first', 'Tests real-world bugs safely before enterprise rollout'],
-          ],
-        },
-        recall: [
-          {
-            question: 'Which system conversion method should a major hospital choose for a new patient records system, and why?',
-            answer: 'Parallel or Pilot conversion—Parallel keeps the legacy system active as a live safety net so zero patient data is lost during cutover, while Pilot limits any initial teething issues to a single ward before full rollout.',
-          },
-        ],
       },
     ],
   },
@@ -674,6 +492,6 @@ export const ENTERPRISE_COMPUTING_LEARN: SubjectLearn = {
   subjectName: 'Enterprise Computing',
   code: 'EC-11/12',
   overview:
-    'Complete NESA Stage 6 Enterprise Computing (2022) study notes covering Year 11 (Interactive media & UX, Networking systems & social computing, Cybersecurity) and Year 12 (Data science, Data visualisation, Intelligent systems, Enterprise project).',
+    'A from-scratch guide to the NESA Enterprise Computing 11–12 Syllabus (2022)—explaining UX/UI, networks, cybersecurity, data science & SQL, data visualisation, intelligent systems, and project management in plain language.',
   modules: ENTERPRISE_COMPUTING_LEARN_MODULES,
 };

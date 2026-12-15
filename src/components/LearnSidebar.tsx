@@ -66,7 +66,7 @@ export const LearnSidebar: React.FC<LearnSidebarProps> = ({
       {/* Subject Selector */}
       <div className="py-4 border-b border-neutral-800/80">
         <div className="px-1 mb-2 text-[11px] font-mono uppercase tracking-wider text-neutral-500">
-          Notes Library
+          Learn Library
         </div>
         <div className="space-y-0.5">
           {sortedSubjectNotes.map((subj) => {
@@ -96,7 +96,7 @@ export const LearnSidebar: React.FC<LearnSidebarProps> = ({
       <div className="flex-1 overflow-y-auto pt-4 space-y-5 pr-1">
         {filteredModules.length === 0 ? (
           <div className="px-2 py-4 text-xs text-neutral-500 leading-relaxed">
-            No notes in {activeSubjectNotes.subjectName} for {yearFilter}.
+            No lessons in {activeSubjectNotes.subjectName} for {yearFilter}.
           </div>
         ) : (
           [
@@ -159,7 +159,7 @@ export const LearnSidebar: React.FC<LearnSidebarProps> = ({
           <div className="relative z-10 w-[300px] max-w-[85vw] h-full bg-[#0A0A0A] border-r border-neutral-800 p-4 flex flex-col">
             <div className="flex items-center justify-between pb-3 mb-3 border-b border-neutral-800">
               <span className="text-sm font-semibold text-neutral-100 font-display">
-                Notes & Modules
+                Learn & Modules
               </span>
               <button
                 type="button"

@@ -27,14 +27,25 @@
 }
 
 .katex {
-  font-size: 0.96em;
+  font-size: 1.06em;
+  line-height: 1.35;
   color: #F5F5F5;
 }
 
 .katex-display {
-  margin: 0.35rem 0;
+  margin: 0.45rem 0;
+  padding: 0.15rem 0;
   overflow-x: auto;
   overflow-y: hidden;
+}
+
+.katex-formula .katex {
+  font-size: 1.12em;
+}
+
+.katex-formula .katex-display {
+  text-align: left;
+  margin: 0.15rem 0;
 }
 
 /* Subtle neutral scrollbar styling */

@@ -65,7 +65,7 @@ export const MATH_ADVANCED_CARDS: Flashcard[] = [
     year: 'Year 11',
     topic: 'Radians, arcs & sectors',
     front: 'State arc length, sector area, and minor segment area formulas (with $\\theta$ in radians).',
-    back: '$l = r\\theta$, $\\quad A_{\\text{sector}} = \\frac{1}{2}r^2\\theta = \\frac{1}{2}rl$, $\\quad A_{\\text{segment}} = \\frac{1}{2}r^2(\\theta - \\sin\\theta)$. Convert degrees $\\times \\frac{\\pi}{180} = $ radians (and radians $\\times \\frac{180}{\\pi} =$ degrees).',
+    back: '$l = r\\theta$, $\\quad A_{\\text{sector}} = \\frac{1}{2}r^2\\theta = \\frac{1}{2}rl$, $\\quad A_{\\text{segment}} = \\frac{1}{2}r^2(\\theta - \\sin\\theta)$. Convert $\\text{degrees} \\times \\frac{\\pi}{180} = \\text{radians}$ (and $\\text{radians} \\times \\frac{180}{\\pi} = \\text{degrees}$).',
   },
   {
     id: 'ma-fc-8',

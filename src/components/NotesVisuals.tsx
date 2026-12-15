@@ -17,7 +17,7 @@ export const FlowDiagram: React.FC<{ caption?: string; steps: NoteFlowStep[] }> 
     <div className="pt-1">
       {caption && (
         <div className="text-[11px] font-mono uppercase tracking-wider text-neutral-500 mb-2.5">
-          {caption}
+          <MathText text={caption} />
         </div>
       )}
       <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch gap-2">
@@ -28,7 +28,7 @@ export const FlowDiagram: React.FC<{ caption?: string; steps: NoteFlowStep[] }> 
                 {String(idx + 1).padStart(2, '0')}
               </div>
               <div className="mt-0.5 text-[13px] font-semibold text-neutral-100 leading-snug">
-                {step.title}
+                <MathText text={step.title} />
               </div>
               <div className="mt-1 text-[12px] text-neutral-400 leading-relaxed">
                 <MathText text={step.detail} />
@@ -57,7 +57,7 @@ export const TimelineView: React.FC<{ caption?: string; events: NoteTimelineEven
     <div className="pt-1">
       {caption && (
         <div className="text-[11px] font-mono uppercase tracking-wider text-neutral-500 mb-3">
-          {caption}
+          <MathText text={caption} />
         </div>
       )}
       <div className="bg-[#121212] border border-neutral-800 rounded-xl divide-y divide-neutral-800/80">
@@ -70,7 +70,9 @@ export const TimelineView: React.FC<{ caption?: string; events: NoteTimelineEven
               {ev.date}
             </div>
             <div>
-              <div className="text-[13.5px] font-semibold text-neutral-100">{ev.title}</div>
+              <div className="text-[13.5px] font-semibold text-neutral-100">
+                <MathText text={ev.title} />
+              </div>
               <div className="mt-0.5 text-[13px] text-neutral-400 leading-relaxed">
                 <MathText text={ev.detail} />
               </div>
@@ -90,7 +92,7 @@ export const AuthoritiesGrid: React.FC<{ caption?: string; items: NoteAuthority[
     <div className="pt-1">
       {caption && (
         <div className="text-[11px] font-mono uppercase tracking-wider text-neutral-500 mb-2.5">
-          {caption}
+          <MathText text={caption} />
         </div>
       )}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -101,7 +103,7 @@ export const AuthoritiesGrid: React.FC<{ caption?: string; items: NoteAuthority[
           >
             <div className="text-[11px] font-mono text-neutral-500">{item.kind}</div>
             <div className="mt-0.5 text-[13.5px] font-semibold text-neutral-100">
-              {item.name}
+              <MathText text={item.name} />
             </div>
             <div className="mt-1 text-[12.5px] text-neutral-400 leading-relaxed">
               <MathText text={item.summary} />

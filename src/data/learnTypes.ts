@@ -11,11 +11,26 @@ export interface LearnTable {
   rows: string[][];
 }
 
+export interface LearnWorkedExample {
+  title?: string;
+  problem: string;
+  steps: string[];
+  answer?: string;
+}
+
+export interface LearnCommonMistake {
+  misconception: string;
+  correction: string;
+}
+
 export interface LearnPoint {
   heading: string;
   explanation: string;
+  analogy?: string;
   bullets?: string[];
   example?: string;
+  workedExample?: LearnWorkedExample;
+  commonMistake?: LearnCommonMistake;
 }
 
 export interface LearnFlowStep {
@@ -88,6 +103,7 @@ export interface ModuleLearn {
   year: StageYear;
   hours: string;
   overview: string;
+  startHere?: string;
   examFocus: string[];
   sections: LearnSection[];
 }

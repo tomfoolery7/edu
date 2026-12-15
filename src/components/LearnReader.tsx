@@ -41,13 +41,17 @@ export const LearnReader: React.FC<LearnReaderProps> = ({
   return (
     <div ref={topRef} className="flex-1 min-w-0">
       <div className="max-w-[840px] mx-auto w-full pb-16">
-
         {/* Module Header */}
         <header className="pb-6 border-b border-neutral-800/80">
           <div className="flex items-start justify-between gap-4">
-            <h1 className="text-2xl sm:text-[28px] font-semibold text-neutral-100 tracking-tight leading-tight">
-              {moduleNotes.title}
-            </h1>
+            <div>
+              <div className="text-[11px] font-mono uppercase tracking-wider text-neutral-500 mb-1.5">
+                {moduleNotes.code} · {moduleNotes.year} · {moduleNotes.hours}
+              </div>
+              <h1 className="text-2xl sm:text-[28px] font-semibold text-neutral-100 tracking-tight leading-tight">
+                <MathText text={moduleNotes.title} />
+              </h1>
+            </div>
             <button
               type="button"
               onClick={() => onOpenSyllabusModule(subjectNotes.subjectId, moduleNotes.moduleId)}
@@ -61,33 +65,47 @@ export const LearnReader: React.FC<LearnReaderProps> = ({
           <p className="mt-3 text-sm sm:text-[15px] text-neutral-300 leading-relaxed max-w-[75ch]">
             <MathText text={moduleNotes.overview} />
           </p>
+
+          {moduleNotes.startHere && (
+            <div className="mt-4 bg-[#121212] border border-neutral-800 rounded-xl px-4 py-3.5">
+              <div className="text-[11px] font-mono uppercase tracking-wider text-neutral-400 mb-1">
+                Start from scratch
+              </div>
+              <p className="text-[13.5px] text-neutral-200 leading-relaxed">
+                <MathText text={moduleNotes.startHere} />
+              </p>
+            </div>
+          )}
         </header>
 
         {/* Quick Section Jump Links */}
         {moduleNotes.sections.length > 1 && (
-          <nav aria-label="Module note sections" className="py-5 border-b border-neutral-800/80 no-print">
+          <nav aria-label="Lesson path" className="py-5 border-b border-neutral-800/80 no-print">
             <div className="text-[11px] font-mono uppercase tracking-wider text-neutral-500 mb-2.5">
-              In these notes
+              Lesson path
             </div>
             <div className="flex flex-wrap gap-2">
-              {moduleNotes.sections.map((sec) => (
+              {moduleNotes.sections.map((sec, idx) => (
                 <a
                   key={sec.id}
                   href={`#learn-${sec.id}`}
                   className="px-3 py-1.5 text-xs text-neutral-300 bg-[#121212] border border-neutral-800 rounded-lg hover:border-neutral-600 hover:text-white transition-colors"
                 >
-                  {sec.title}
+                  <span className="font-mono text-neutral-500 mr-1.5">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <MathText text={sec.title} />
                 </a>
               ))}
             </div>
           </nav>
         )}
 
-        {/* Exam Focus */}
+        {/* Core Takeaways */}
         {moduleNotes.examFocus.length > 0 && (
           <section className="py-6 border-b border-neutral-800/80">
             <div className="text-[11px] font-mono uppercase tracking-wider text-neutral-400 mb-3">
-              Exam Focus
+              Core ideas you will master
             </div>
             <ul className="bg-[#121212] border border-neutral-800 rounded-xl px-5 py-4 space-y-2">
               {moduleNotes.examFocus.map((item, idx) => (
@@ -105,36 +123,44 @@ export const LearnReader: React.FC<LearnReaderProps> = ({
           </section>
         )}
 
-        {/* Note Sections */}
+        {/* Lesson Sections */}
         <div className="divide-y divide-neutral-800/80">
           {moduleNotes.sections.map((section) => (
             <section
               key={section.id}
               id={`learn-${section.id}`}
-              className="py-8 scroll-mt-20 space-y-5"
+              className="py-8 scroll-mt-20 space-y-6"
             >
               <div>
                 <div className="text-[11px] font-mono text-neutral-500 tabular-nums">
                   {section.syllabusTag}
                 </div>
                 <h2 className="mt-1 text-lg sm:text-[20px] font-semibold text-neutral-100 leading-snug">
-                  {section.title}
+                  <MathText text={section.title} />
                 </h2>
                 <p className="mt-2.5 text-[14px] text-neutral-300 leading-relaxed max-w-[75ch]">
                   <MathText text={section.summary} />
                 </p>
               </div>
 
-              {/* Structured Points */}
-              <div className="space-y-5">
+              {/* Structured Teaching Points */}
+              <div className="space-y-6">
                 {section.points.map((pt, pIdx) => (
-                  <div key={pIdx} className="space-y-2">
+                  <div key={pIdx} className="space-y-2.5">
                     <h3 className="text-[15px] font-semibold text-neutral-100">
-                      {pt.heading}
+                      <MathText text={pt.heading} />
                     </h3>
-                    <p className="text-[14px] leading-[1.65] text-neutral-300 max-w-[75ch]">
+                    <p className="text-[14px] leading-[1.7] text-neutral-300 max-w-[75ch]">
                       <MathText text={pt.explanation} />
                     </p>
+
+                    {pt.analogy && (
+                      <div className="border-l-2 border-neutral-600 pl-3.5 py-0.5 text-[13px] text-neutral-300 leading-relaxed max-w-[72ch]">
+                        <span className="font-medium text-neutral-100">Think of it like: </span>
+                        <MathText text={pt.analogy} />
+                      </div>
+                    )}
+
                     {pt.bullets && pt.bullets.length > 0 && (
                       <ul className="pt-0.5 space-y-2">
                         {pt.bullets.map((bullet, bIdx) => (
@@ -150,10 +176,56 @@ export const LearnReader: React.FC<LearnReaderProps> = ({
                         ))}
                       </ul>
                     )}
+
                     {pt.example && (
                       <div className="mt-2 bg-[#121212] border border-neutral-800 rounded-lg px-4 py-3 text-[13px] text-neutral-300 leading-relaxed">
                         <span className="font-medium text-neutral-100">Example: </span>
                         <MathText text={pt.example} />
+                      </div>
+                    )}
+
+                    {pt.workedExample && (
+                      <div className="mt-2 bg-[#121212] border border-neutral-800 rounded-xl px-4 py-3.5 space-y-2.5">
+                        <div className="text-[11px] font-mono uppercase tracking-wider text-neutral-400">
+                          <MathText text={pt.workedExample.title ?? 'Step-by-step worked example'} />
+                        </div>
+                        <div className="text-[13.5px] font-medium text-neutral-100 leading-relaxed">
+                          <MathText text={pt.workedExample.problem} />
+                        </div>
+                        <ol className="space-y-1.5 border-t border-neutral-800/80 pt-2.5">
+                          {pt.workedExample.steps.map((step, sIdx) => (
+                            <li
+                              key={sIdx}
+                              className="text-[13px] leading-relaxed text-neutral-300 flex items-start gap-2.5"
+                            >
+                              <span className="text-[11px] font-mono text-neutral-500 pt-0.5 shrink-0 tabular-nums">
+                                {sIdx + 1}.
+                              </span>
+                              <span>
+                                <MathText text={step} />
+                              </span>
+                            </li>
+                          ))}
+                        </ol>
+                        {pt.workedExample.answer && (
+                          <div className="border-t border-neutral-800/80 pt-2 text-[13px] text-neutral-100 leading-relaxed">
+                            <span className="font-medium text-neutral-400">Result: </span>
+                            <MathText text={pt.workedExample.answer} />
+                          </div>
+                        )}
+                      </div>
+                    )}
+
+                    {pt.commonMistake && (
+                      <div className="mt-2 bg-[#121212] border border-neutral-800 rounded-lg px-4 py-3 text-[13px] space-y-1 leading-relaxed">
+                        <div className="text-neutral-400">
+                          <span className="font-medium text-neutral-200">Common trap: </span>
+                          <MathText text={pt.commonMistake.misconception} />
+                        </div>
+                        <div className="text-neutral-200">
+                          <span className="font-medium text-neutral-100">Instead: </span>
+                          <MathText text={pt.commonMistake.correction} />
+                        </div>
                       </div>
                     )}
                   </div>
@@ -164,7 +236,7 @@ export const LearnReader: React.FC<LearnReaderProps> = ({
               {section.formulas && section.formulas.length > 0 && (
                 <div className="pt-1">
                   <div className="text-[11px] font-mono uppercase tracking-wider text-neutral-500 mb-2.5">
-                    Key Formulas & Ratios
+                    Key Formulas & Rules
                   </div>
                   <div className="grid grid-cols-1 gap-2.5">
                     {section.formulas.map((formula, fIdx) => (
@@ -172,7 +244,7 @@ export const LearnReader: React.FC<LearnReaderProps> = ({
                         key={fIdx}
                         className="bg-[#121212] border border-neutral-800 rounded-lg px-4 py-3 text-[13.5px] text-neutral-100 overflow-x-auto"
                       >
-                        <MathText text={formula} />
+                        <MathText text={formula} formulaMode />
                       </div>
                     ))}
                   </div>
@@ -184,7 +256,7 @@ export const LearnReader: React.FC<LearnReaderProps> = ({
                 <div className="pt-1">
                   {section.table.caption && (
                     <div className="text-[11px] font-mono uppercase tracking-wider text-neutral-500 mb-2.5">
-                      {section.table.caption}
+                      <MathText text={section.table.caption} />
                     </div>
                   )}
                   <div className="overflow-x-auto border border-neutral-800 rounded-xl bg-[#121212]">
@@ -196,7 +268,7 @@ export const LearnReader: React.FC<LearnReaderProps> = ({
                               key={hIdx}
                               className="px-4 py-2.5 font-medium text-neutral-200 whitespace-nowrap"
                             >
-                              {h}
+                              <MathText text={h} />
                             </th>
                           ))}
                         </tr>
@@ -252,7 +324,7 @@ export const LearnReader: React.FC<LearnReaderProps> = ({
               {section.keyTerms && section.keyTerms.length > 0 && (
                 <div className="pt-1">
                   <div className="text-[11px] font-mono uppercase tracking-wider text-neutral-500 mb-2.5">
-                    Key Terms
+                    Plain-English Glossary
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     {section.keyTerms.map((kt, kIdx) => (
@@ -261,7 +333,7 @@ export const LearnReader: React.FC<LearnReaderProps> = ({
                         className="bg-[#121212] border border-neutral-800 rounded-lg px-4 py-3"
                       >
                         <div className="text-[13px] font-semibold text-neutral-100">
-                          {kt.term}
+                          <MathText text={kt.term} />
                         </div>
                         <div className="mt-1 text-[12.5px] leading-relaxed text-neutral-400">
                           <MathText text={kt.definition} />
@@ -295,7 +367,7 @@ export const LearnReader: React.FC<LearnReaderProps> = ({
                     <span>Previous · {prevModule.year}</span>
                   </div>
                   <div className="mt-1 text-sm font-medium text-neutral-200 group-hover:text-white truncate">
-                    {prevModule.title}
+                    <MathText text={prevModule.title} />
                   </div>
                 </div>
               </button>
@@ -315,7 +387,7 @@ export const LearnReader: React.FC<LearnReaderProps> = ({
                     <ArrowRight className="w-3 h-3" />
                   </div>
                   <div className="mt-1 text-sm font-medium text-neutral-200 group-hover:text-white truncate">
-                    {nextModule.title}
+                    <MathText text={nextModule.title} />
                   </div>
                 </div>
               </button>

@@ -46,7 +46,7 @@ export const NotesReader: React.FC<NotesReaderProps> = ({
         <header className="pb-6 border-b border-neutral-800/80">
           <div className="flex items-start justify-between gap-4">
             <h1 className="text-2xl sm:text-[28px] font-semibold text-neutral-100 tracking-tight leading-tight">
-              {moduleNotes.title}
+              <MathText text={moduleNotes.title} />
             </h1>
             <button
               type="button"
@@ -76,7 +76,7 @@ export const NotesReader: React.FC<NotesReaderProps> = ({
                   href={`#note-${sec.id}`}
                   className="px-3 py-1.5 text-xs text-neutral-300 bg-[#121212] border border-neutral-800 rounded-lg hover:border-neutral-600 hover:text-white transition-colors"
                 >
-                  {sec.title}
+                  <MathText text={sec.title} />
                 </a>
               ))}
             </div>
@@ -118,7 +118,7 @@ export const NotesReader: React.FC<NotesReaderProps> = ({
                   {section.syllabusTag}
                 </div>
                 <h2 className="mt-1 text-lg sm:text-[20px] font-semibold text-neutral-100 leading-snug">
-                  {section.title}
+                  <MathText text={section.title} />
                 </h2>
                 <p className="mt-2.5 text-[14px] text-neutral-300 leading-relaxed max-w-[75ch]">
                   <MathText text={section.summary} />
@@ -130,7 +130,7 @@ export const NotesReader: React.FC<NotesReaderProps> = ({
                 {section.points.map((pt, pIdx) => (
                   <div key={pIdx} className="space-y-2">
                     <h3 className="text-[15px] font-semibold text-neutral-100">
-                      {pt.heading}
+                      <MathText text={pt.heading} />
                     </h3>
                     <p className="text-[14px] leading-[1.65] text-neutral-300 max-w-[75ch]">
                       <MathText text={pt.explanation} />
@@ -172,7 +172,7 @@ export const NotesReader: React.FC<NotesReaderProps> = ({
                         key={fIdx}
                         className="bg-[#121212] border border-neutral-800 rounded-lg px-4 py-3 text-[13.5px] text-neutral-100 overflow-x-auto"
                       >
-                        <MathText text={formula} />
+                        <MathText text={formula} formulaMode />
                       </div>
                     ))}
                   </div>
@@ -184,7 +184,7 @@ export const NotesReader: React.FC<NotesReaderProps> = ({
                 <div className="pt-1">
                   {section.table.caption && (
                     <div className="text-[11px] font-mono uppercase tracking-wider text-neutral-500 mb-2.5">
-                      {section.table.caption}
+                      <MathText text={section.table.caption} />
                     </div>
                   )}
                   <div className="overflow-x-auto border border-neutral-800 rounded-xl bg-[#121212]">
@@ -196,7 +196,7 @@ export const NotesReader: React.FC<NotesReaderProps> = ({
                               key={hIdx}
                               className="px-4 py-2.5 font-medium text-neutral-200 whitespace-nowrap"
                             >
-                              {h}
+                              <MathText text={h} />
                             </th>
                           ))}
                         </tr>
@@ -261,7 +261,7 @@ export const NotesReader: React.FC<NotesReaderProps> = ({
                         className="bg-[#121212] border border-neutral-800 rounded-lg px-4 py-3"
                       >
                         <div className="text-[13px] font-semibold text-neutral-100">
-                          {kt.term}
+                          <MathText text={kt.term} />
                         </div>
                         <div className="mt-1 text-[12.5px] leading-relaxed text-neutral-400">
                           <MathText text={kt.definition} />
@@ -295,7 +295,7 @@ export const NotesReader: React.FC<NotesReaderProps> = ({
                     <span>Previous · {prevModule.year}</span>
                   </div>
                   <div className="mt-1 text-sm font-medium text-neutral-200 group-hover:text-white truncate">
-                    {prevModule.title}
+                    <MathText text={prevModule.title} />
                   </div>
                 </div>
               </button>
@@ -315,7 +315,7 @@ export const NotesReader: React.FC<NotesReaderProps> = ({
                     <ArrowRight className="w-3 h-3" />
                   </div>
                   <div className="mt-1 text-sm font-medium text-neutral-200 group-hover:text-white truncate">
-                    {nextModule.title}
+                    <MathText text={nextModule.title} />
                   </div>
                 </div>
               </button>

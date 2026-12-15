@@ -368,7 +368,9 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
                 <div className="flex items-center gap-2 min-w-0">
                   <span className="truncate">{activeCard.moduleTitle}</span>
                   <span aria-hidden="true" className="text-neutral-600">·</span>
-                  <span className="text-neutral-300 truncate">{activeCard.topic}</span>
+                  <span className="text-neutral-300 truncate">
+                    <MathText text={activeCard.topic} />
+                  </span>
                 </div>
 
                 <div className="flex items-center gap-3 shrink-0 font-mono tabular-nums">
@@ -444,7 +446,7 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
                     <div className="text-[11px] font-mono uppercase tracking-wider text-neutral-500">
                       Answer
                     </div>
-                    <div className="text-[15px] sm:text-[17px] leading-[1.65] text-neutral-100 max-w-[68ch]">
+                    <div className="text-[15px] sm:text-[17px] leading-[1.75] text-neutral-100 max-w-[68ch]">
                       <MathText text={activeCard.back} />
                     </div>
                   </div>
@@ -539,7 +541,9 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
                       </span>
                       <span className="truncate font-sans">{card.moduleTitle}</span>
                       <span aria-hidden="true" className="text-neutral-600">·</span>
-                      <span className="truncate font-sans text-neutral-300">{card.topic}</span>
+                      <span className="truncate font-sans text-neutral-300">
+                        <MathText text={card.topic} />
+                      </span>
                     </div>
 
                     <div className="flex items-center gap-3 shrink-0">
@@ -558,12 +562,12 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
                     </div>
                   </div>
 
-                  <div className="text-[15px] font-medium text-neutral-100 leading-relaxed">
+                  <div className="text-[15px] font-medium text-neutral-100 leading-[1.7]">
                     <MathText text={card.front} />
                   </div>
 
                   {revealed && (
-                    <div className="pt-3 border-t border-neutral-800/80 text-[14px] text-neutral-300 leading-relaxed">
+                    <div className="pt-3 border-t border-neutral-800/80 text-[14px] text-neutral-300 leading-[1.75]">
                       <MathText text={card.back} />
                     </div>
                   )}
