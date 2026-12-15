@@ -1,10 +1,50 @@
+# Dependencies
 node_modules/
-build/
+.pnp
+.pnp.js
+
+# Build outputs
 dist/
+dist-ssr/
+build/
 coverage/
+*.tsbuildinfo
+
+# Vite & caches
 .vite/
-.aistudio/
-.DS_Store
-*.log
+.cache/
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
 .env*
 !.env.example
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Editor & IDE directories
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# AI Studio
+.aistudio/
