@@ -1,11 +1,19 @@
-import React, { useEffect, useRef } from 'react';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import React, { useEffect, useMemo, useRef } from 'react';
+import { ArrowLeft, ArrowRight, Check, RotateCcw } from 'lucide-react';
 import { DotPoint, SubjectNode, SubPoint, SyllabusModule } from '../data/syllabusData';
+import {
+  getDotPointKey,
+  getModuleMasteryStats,
+  MasteryStatus,
+} from '../utils/syllabusHelpers';
 import { MathText } from './MathText';
 
 interface SyllabusReaderProps {
   subject: SubjectNode;
   module: SyllabusModule;
+  mastery: Record<string, MasteryStatus>;
+  onCycleMastery: (key: string) => void;
+  onResetModuleMastery: (subjectId: string, moduleId: string) => void;
   onSelectModule: (subjectId: string, moduleId: string) => void;
   onOpenOverview: () => void;
 }
@@ -49,12 +57,60 @@ const renderSubPoint = (sub: SubPoint, idx: number) => {
   );
 };
 
-const renderDotPoint = (dp: DotPoint, dpIdx: number) => {
+const renderMasteryControl = (
+  status: MasteryStatus | undefined,
+  onToggle: () => void
+) => {
+  const label =
+    status === 'confident'
+      ? 'Marked confident (click to clear)'
+      : status === 'shaky'
+        ? 'Marked shaky (click to mark confident)'
+        : 'Not started (click to mark shaky)';
+
+  return (
+    <button
+      type="button"
+      onClick={onToggle}
+      aria-label={label}
+      title={label}
+      className={`mt-0.5 w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition-colors cursor-pointer no-print ${
+        status === 'confident'
+          ? 'bg-emerald-500/20 border-emerald-400/70 text-emerald-300'
+          : status === 'shaky'
+            ? 'bg-amber-500/15 border-amber-400/70 text-amber-300'
+            : 'bg-[#121212] border-neutral-700 text-transparent hover:border-neutral-400'
+      }`}
+    >
+      {status === 'confident' ? (
+        <Check className="w-3 h-3" />
+      ) : status === 'shaky' ? (
+        <span className="text-[11px] font-mono font-semibold leading-none">~</span>
+      ) : (
+        <span className="w-1.5 h-1.5 rounded-full bg-neutral-700" />
+      )}
+    </button>
+  );
+};
+
+const renderDotPoint = (
+  dp: DotPoint,
+  dpIdx: number,
+  status: MasteryStatus | undefined,
+  onToggle: () => void
+) => {
+  const textTone =
+    status === 'confident'
+      ? 'text-neutral-400'
+      : status === 'shaky'
+        ? 'text-neutral-100'
+        : 'text-neutral-200';
+
   if (typeof dp === 'string') {
     return (
-      <li key={dpIdx} className="text-[14px] leading-[1.65] text-neutral-200 flex items-start gap-2.5">
-        <span className="text-neutral-500 select-none shrink-0">•</span>
-        <span>
+      <li key={dpIdx} className={`text-[14px] leading-[1.65] ${textTone} flex items-start gap-2.5`}>
+        {renderMasteryControl(status, onToggle)}
+        <span className="min-w-0 flex-1">
           <MathText text={dp} />
         </span>
       </li>
@@ -62,9 +118,9 @@ const renderDotPoint = (dp: DotPoint, dpIdx: number) => {
   }
 
   return (
-    <li key={dpIdx} className="text-[14px] leading-[1.65] text-neutral-200">
+    <li key={dpIdx} className={`text-[14px] leading-[1.65] ${textTone}`}>
       <div className="flex items-start gap-2.5">
-        <span className="text-neutral-500 select-none shrink-0">•</span>
+        {renderMasteryControl(status, onToggle)}
         <div className="min-w-0 flex-1">
           <div>
             <MathText text={dp.text} />
@@ -90,6 +146,9 @@ const renderDotPoint = (dp: DotPoint, dpIdx: number) => {
 export const SyllabusReader: React.FC<SyllabusReaderProps> = ({
   subject,
   module,
+  mastery,
+  onCycleMastery,
+  onResetModuleMastery,
   onSelectModule,
   onOpenOverview,
 }) => {
@@ -106,17 +165,74 @@ export const SyllabusReader: React.FC<SyllabusReaderProps> = ({
       ? subject.modules[currentIdx + 1]
       : null;
 
+  const stats = useMemo(
+    () => getModuleMasteryStats(subject.id, module, mastery),
+    [subject.id, module, mastery]
+  );
+
   return (
     <div ref={topRef} className="flex-1 min-w-0">
       <div className="max-w-[840px] mx-auto w-full pb-16">
         {/* Module Header */}
-        <header className="pb-6 border-b border-neutral-800/80">
-          <h1 className="text-2xl sm:text-[28px] font-semibold text-neutral-100 tracking-tight leading-tight">
-            <MathText text={module.title} />
-          </h1>
-          <p className="mt-3 text-sm sm:text-[15px] text-neutral-300 leading-relaxed max-w-[75ch]">
-            <MathText text={module.summary} />
-          </p>
+        <header className="pb-6 border-b border-neutral-800/80 space-y-4">
+          <div>
+            <h1 className="text-2xl sm:text-[28px] font-semibold text-neutral-100 tracking-tight leading-tight">
+              <MathText text={module.title} />
+            </h1>
+            <p className="mt-3 text-sm sm:text-[15px] text-neutral-300 leading-relaxed max-w-[75ch]">
+              <MathText text={module.summary} />
+            </p>
+          </div>
+
+          {stats.total > 0 && (
+            <div className="space-y-2 pt-1 no-print">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono tabular-nums">
+                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-neutral-400">
+                  <span className="text-emerald-400">
+                    {stats.confident}/{stats.total} confident
+                  </span>
+                  {stats.shaky > 0 && (
+                    <>
+                      <span aria-hidden="true" className="text-neutral-700">·</span>
+                      <span className="text-amber-400">{stats.shaky} shaky</span>
+                    </>
+                  )}
+                  <span aria-hidden="true" className="text-neutral-700">·</span>
+                  <span>{stats.percentConfident}%</span>
+                </div>
+
+                {(stats.confident > 0 || stats.shaky > 0) && (
+                  <button
+                    type="button"
+                    onClick={() => onResetModuleMastery(subject.id, module.id)}
+                    className="inline-flex items-center gap-1 text-[11px] text-neutral-500 hover:text-neutral-200 transition-colors cursor-pointer"
+                  >
+                    <RotateCcw className="w-3 h-3" />
+                    <span>Reset</span>
+                  </button>
+                )}
+              </div>
+
+              <div className="h-1.5 w-full bg-[#161616] rounded-full overflow-hidden border border-neutral-800/80 flex">
+                {stats.percentConfident > 0 && (
+                  <div
+                    className="h-full bg-emerald-400 transition-all duration-300"
+                    style={{ width: `${stats.percentConfident}%` }}
+                  />
+                )}
+                {stats.percentShaky > 0 && (
+                  <div
+                    className="h-full bg-amber-400/70 transition-all duration-300"
+                    style={{ width: `${stats.percentShaky}%` }}
+                  />
+                )}
+              </div>
+
+              <div className="text-[11px] font-mono text-neutral-500">
+                Tap any dot-point box to cycle: Not started → Shaky (~) → Confident (✓)
+              </div>
+            </div>
+          )}
         </header>
 
         {/* Quick Section Jump Links for Multi-Section Modules */}
@@ -184,7 +300,12 @@ export const SyllabusReader: React.FC<SyllabusReaderProps> = ({
               )}
 
               <ul className="mt-4 space-y-2.5">
-                {section.dotPoints.map((dp, dpIdx) => renderDotPoint(dp, dpIdx))}
+                {section.dotPoints.map((dp, dpIdx) => {
+                  const key = getDotPointKey(subject.id, module.id, secIdx, dpIdx);
+                  return renderDotPoint(dp, dpIdx, mastery[key], () =>
+                    onCycleMastery(key)
+                  );
+                })}
               </ul>
             </section>
           ))}

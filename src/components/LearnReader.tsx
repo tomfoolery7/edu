@@ -1,6 +1,7 @@
-import React, { useEffect, useRef } from 'react';
-import { ArrowLeft, ArrowRight, BookOpen } from 'lucide-react';
+import React, { useEffect, useMemo, useRef } from 'react';
+import { ArrowLeft, ArrowRight, BookOpen, Check } from 'lucide-react';
 import { ModuleLearn, SubjectLearn } from '../data/learnTypes';
+import { getLearnSectionKey, MasteryStatus } from '../utils/syllabusHelpers';
 import { MathText } from './MathText';
 import {
   ActiveRecallList,
@@ -13,6 +14,8 @@ import {
 interface LearnReaderProps {
   subjectNotes: SubjectLearn;
   moduleNotes: ModuleLearn;
+  mastery: Record<string, MasteryStatus>;
+  onCycleMastery: (key: string) => void;
   onSelectModule: (moduleId: string) => void;
   onOpenSyllabusModule: (subjectId: string, moduleId: string) => void;
 }
@@ -20,6 +23,8 @@ interface LearnReaderProps {
 export const LearnReader: React.FC<LearnReaderProps> = ({
   subjectNotes,
   moduleNotes,
+  mastery,
+  onCycleMastery,
   onSelectModule,
   onOpenSyllabusModule,
 }) => {
@@ -37,6 +42,24 @@ export const LearnReader: React.FC<LearnReaderProps> = ({
     currentIdx >= 0 && currentIdx < subjectNotes.modules.length - 1
       ? subjectNotes.modules[currentIdx + 1]
       : null;
+
+  const sectionStats = useMemo(() => {
+    const total = moduleNotes.sections.length;
+    let confident = 0;
+    let shaky = 0;
+    for (const sec of moduleNotes.sections) {
+      const st = mastery[getLearnSectionKey(subjectNotes.subjectId, moduleNotes.moduleId, sec.id)];
+      if (st === 'confident') confident += 1;
+      else if (st === 'shaky') shaky += 1;
+    }
+    return {
+      total,
+      confident,
+      shaky,
+      pctConfident: total > 0 ? Math.round((confident / total) * 100) : 0,
+      pctShaky: total > 0 ? Math.round((shaky / total) * 100) : 0,
+    };
+  }, [moduleNotes, subjectNotes.subjectId, mastery]);
 
   return (
     <div ref={topRef} className="flex-1 min-w-0">
@@ -65,6 +88,39 @@ export const LearnReader: React.FC<LearnReaderProps> = ({
           <p className="mt-3 text-sm sm:text-[15px] text-neutral-300 leading-relaxed max-w-[75ch]">
             <MathText text={moduleNotes.overview} />
           </p>
+
+          {sectionStats.total > 0 && (
+            <div className="mt-4 space-y-1.5 no-print">
+              <div className="flex items-center justify-between text-xs font-mono tabular-nums text-neutral-400">
+                <div className="flex items-center gap-2.5">
+                  <span className="text-emerald-400">
+                    {sectionStats.confident}/{sectionStats.total} sections confident
+                  </span>
+                  {sectionStats.shaky > 0 && (
+                    <>
+                      <span aria-hidden="true" className="text-neutral-700">·</span>
+                      <span className="text-amber-400">{sectionStats.shaky} shaky</span>
+                    </>
+                  )}
+                </div>
+                <span>{sectionStats.pctConfident}%</span>
+              </div>
+              <div className="h-1.5 w-full bg-[#161616] rounded-full overflow-hidden border border-neutral-800/80 flex">
+                {sectionStats.pctConfident > 0 && (
+                  <div
+                    className="h-full bg-emerald-400 transition-all duration-300"
+                    style={{ width: `${sectionStats.pctConfident}%` }}
+                  />
+                )}
+                {sectionStats.pctShaky > 0 && (
+                  <div
+                    className="h-full bg-amber-400/70 transition-all duration-300"
+                    style={{ width: `${sectionStats.pctShaky}%` }}
+                  />
+                )}
+              </div>
+            </div>
+          )}
 
           {moduleNotes.startHere && (
             <div className="mt-4 bg-[#121212] border border-neutral-800 rounded-xl px-4 py-3.5">
@@ -125,23 +181,55 @@ export const LearnReader: React.FC<LearnReaderProps> = ({
 
         {/* Lesson Sections */}
         <div className="divide-y divide-neutral-800/80">
-          {moduleNotes.sections.map((section) => (
-            <section
-              key={section.id}
-              id={`learn-${section.id}`}
-              className="py-8 scroll-mt-20 space-y-6"
-            >
-              <div>
-                <div className="text-[11px] font-mono text-neutral-500 tabular-nums">
-                  {section.syllabusTag}
+          {moduleNotes.sections.map((section) => {
+            const secKey = getLearnSectionKey(
+              subjectNotes.subjectId,
+              moduleNotes.moduleId,
+              section.id
+            );
+            const secStatus = mastery[secKey];
+
+            return (
+              <section
+                key={section.id}
+                id={`learn-${section.id}`}
+                className="py-8 scroll-mt-20 space-y-6"
+              >
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="text-[11px] font-mono text-neutral-500 tabular-nums">
+                      {section.syllabusTag}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => onCycleMastery(secKey)}
+                      aria-label={`Section status: ${secStatus ?? 'not started'}. Click to cycle.`}
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-mono rounded-md border transition-colors cursor-pointer no-print ${
+                        secStatus === 'confident'
+                          ? 'text-emerald-300 bg-[#0F1E18] border-emerald-500/40'
+                          : secStatus === 'shaky'
+                            ? 'text-amber-300 bg-[#1A1610] border-amber-500/40'
+                            : 'text-neutral-400 bg-[#121212] border-neutral-800 hover:border-neutral-600 hover:text-neutral-200'
+                      }`}
+                    >
+                      {secStatus === 'confident' && <Check className="w-3 h-3" />}
+                      {secStatus === 'shaky' && <span className="leading-none">~</span>}
+                      <span>
+                        {secStatus === 'confident'
+                          ? 'Confident'
+                          : secStatus === 'shaky'
+                            ? 'Shaky'
+                            : 'Mark progress'}
+                      </span>
+                    </button>
+                  </div>
+                  <h2 className="mt-1 text-lg sm:text-[20px] font-semibold text-neutral-100 leading-snug">
+                    <MathText text={section.title} />
+                  </h2>
+                  <p className="mt-2.5 text-[14px] text-neutral-300 leading-relaxed max-w-[75ch]">
+                    <MathText text={section.summary} />
+                  </p>
                 </div>
-                <h2 className="mt-1 text-lg sm:text-[20px] font-semibold text-neutral-100 leading-snug">
-                  <MathText text={section.title} />
-                </h2>
-                <p className="mt-2.5 text-[14px] text-neutral-300 leading-relaxed max-w-[75ch]">
-                  <MathText text={section.summary} />
-                </p>
-              </div>
 
               {/* Structured Teaching Points */}
               <div className="space-y-6">
@@ -348,8 +436,9 @@ export const LearnReader: React.FC<LearnReaderProps> = ({
               {section.recall && section.recall.length > 0 && (
                 <ActiveRecallList items={section.recall} />
               )}
-            </section>
-          ))}
+              </section>
+            );
+          })}
         </div>
 
         {/* Previous / Next Module Footer */}

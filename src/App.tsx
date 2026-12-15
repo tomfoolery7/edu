@@ -6,6 +6,7 @@ import { LearnReader } from './components/LearnReader';
 import { LearnSidebar } from './components/LearnSidebar';
 import { NotesReader } from './components/NotesReader';
 import { NotesSidebar } from './components/NotesSidebar';
+import { StudyTimerButton } from './components/StudyTimerButton';
 import { SubjectOverview } from './components/SubjectOverview';
 import { SyllabusReader } from './components/SyllabusReader';
 import { SyllabusSidebar } from './components/SyllabusSidebar';
@@ -31,7 +32,7 @@ import { MATH_ADVANCED_NOTES } from './data/notes/mathAdvanced';
 import { PHYSICS_NOTES } from './data/notes/physics';
 import { SubjectNotes } from './data/notesTypes';
 import { DotPoint, SUBJECTS, SubPoint } from './data/syllabusData';
-import { YearFilter } from './utils/syllabusHelpers';
+import { cycleMasteryStatus, MasteryStatus, YearFilter } from './utils/syllabusHelpers';
 
 const SUBJECT_LEARN: SubjectLearn[] = [
   BUSINESS_STUDIES_LEARN,
@@ -96,6 +97,7 @@ const MIN_SIDEBAR_WIDTH = 200;
 const MAX_SIDEBAR_WIDTH = 460;
 const SIDEBAR_WIDTH_STORAGE_KEY = 'edu-sidebar-width';
 const FLASHCARDS_PROGRESS_STORAGE_KEY = 'edu-flashcards-progress';
+const STUDY_MASTERY_STORAGE_KEY = 'edu-study-mastery';
 
 const clampSidebarWidth = (w: number) =>
   Math.min(MAX_SIDEBAR_WIDTH, Math.max(MIN_SIDEBAR_WIDTH, w));
@@ -261,6 +263,18 @@ export default function App() {
     }
     return {};
   });
+  const [studyMastery, setStudyMastery] = useState<Record<string, MasteryStatus>>(() => {
+    try {
+      const saved = window.localStorage.getItem(STUDY_MASTERY_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && typeof parsed === 'object') return parsed;
+      }
+    } catch {
+      // Ignore storage errors
+    }
+    return {};
+  });
   const [exportConfirmed, setExportConfirmed] = useState(false);
 
   useEffect(() => {
@@ -273,6 +287,38 @@ export default function App() {
       // Ignore storage errors
     }
   }, [flashcardProgress]);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(STUDY_MASTERY_STORAGE_KEY, JSON.stringify(studyMastery));
+    } catch {
+      // Ignore storage errors
+    }
+  }, [studyMastery]);
+
+  const handleCycleMastery = (key: string) => {
+    setStudyMastery((prev) => {
+      const nextStatus = cycleMasteryStatus(prev[key]);
+      const next = { ...prev };
+      if (nextStatus === null) {
+        delete next[key];
+      } else {
+        next[key] = nextStatus;
+      }
+      return next;
+    });
+  };
+
+  const handleResetModuleMastery = (subjectId: string, moduleId: string) => {
+    const prefix = `${subjectId}::${moduleId}::`;
+    setStudyMastery((prev) => {
+      const next: Record<string, MasteryStatus> = {};
+      for (const [k, v] of Object.entries(prev)) {
+        if (!k.startsWith(prefix)) next[k] = v;
+      }
+      return next;
+    });
+  };
 
   const activeSubject = useMemo(
     () => SUBJECTS.find((s) => s.id === selectedSubjectId) ?? SUBJECTS[0],
@@ -595,10 +641,10 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#0A0A0A] text-[#EDEDED] flex flex-col">
       {/* Strict 3-Zone Top Bar Contract */}
-      <header className="sticky top-0 z-30 bg-[#0A0A0A]/95 backdrop-blur-sm border-b border-neutral-800 px-4 sm:px-6 py-3 no-print">
-        <div className="max-w-[1440px] mx-auto flex items-center justify-between gap-6">
+      <header className="sticky top-0 z-30 bg-[#0A0A0A]/95 backdrop-blur-sm border-b border-neutral-800 px-3 sm:px-6 py-3 no-print">
+        <div className="max-w-[1440px] mx-auto flex items-center justify-between gap-2.5 sm:gap-6">
           {/* Zone 1: Brand Wordmark + Persistent Sidebar Toggle */}
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             {(viewMode === 'syllabus' ||
               viewMode === 'notes' ||
               viewMode === 'learn' ||
@@ -643,7 +689,7 @@ export default function App() {
           </div>
 
           {/* Zone 2: Clean Single-Line Nav Links */}
-          <nav className="flex items-center gap-5 sm:gap-6 text-sm font-medium">
+          <nav className="flex items-center gap-3.5 sm:gap-6 text-xs sm:text-sm font-medium overflow-x-auto min-w-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             <button
               type="button"
               onClick={() => setViewMode('overview')}
@@ -701,8 +747,9 @@ export default function App() {
             </button>
           </nav>
 
-          {/* Zone 3: Icon-Only Download Action */}
-          <div className="shrink-0">
+          {/* Zone 3: Icon-Only Timer + Download Action */}
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <StudyTimerButton />
             <button
               type="button"
               onClick={handleExportOutline}
@@ -774,6 +821,9 @@ export default function App() {
             <SyllabusReader
               subject={activeSubject}
               module={activeModule}
+              mastery={studyMastery}
+              onCycleMastery={handleCycleMastery}
+              onResetModuleMastery={handleResetModuleMastery}
               onSelectModule={handleSelectModule}
               onOpenOverview={() => setViewMode('overview')}
             />
@@ -870,6 +920,8 @@ export default function App() {
             <LearnReader
               subjectNotes={activeSubjectLearn}
               moduleNotes={activeModuleLearn}
+              mastery={studyMastery}
+              onCycleMastery={handleCycleMastery}
               onSelectModule={handleSelectLearnModule}
               onOpenSyllabusModule={handleSelectModule}
             />
@@ -930,6 +982,7 @@ export default function App() {
           <SubjectOverview
             subjects={SUBJECTS}
             yearFilter={yearFilter}
+            mastery={studyMastery}
             onYearFilterChange={handleYearFilterChange}
             onOpenModule={handleSelectModule}
           />
